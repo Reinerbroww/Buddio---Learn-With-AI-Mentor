@@ -192,7 +192,7 @@ function MentorPageContent() {
             {error}
           </div>
         )}
-        <div className="flex flex-col items-center justify-center text-center py-20 px-4 space-y-6 animate-in fade-in duration-300 bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl">
+        <div className="flex flex-col items-center justify-center text-center py-20 px-4 space-y-6 animate-in fade-in duration-300 bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl">
           <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155]">
             <GraduationCap className="w-8 h-8 text-[#4F8EF7]" />
           </div>
@@ -236,7 +236,7 @@ function MentorPageContent() {
         </div>
       )}
 
-      <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5 min-w-0">
           <label htmlFor="topic-select" className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">
             {t("mentor.pickTopic")}
@@ -245,7 +245,7 @@ function MentorPageContent() {
             id="topic-select"
             value={selectedTopicId ?? ""}
             onChange={(e) => setSelectedTopicId(Number(e.target.value))}
-            className="w-full sm:w-72 px-4 py-2.5 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-white dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-800 dark:text-slate-100 cursor-pointer"
+            className="w-full sm:w-72 px-4 py-2.5 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-800 dark:text-slate-100 cursor-pointer"
           >
             {topics.map((tt) => (
               <option key={tt.id} value={tt.id}>
@@ -276,8 +276,8 @@ function MentorPageContent() {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl shadow-xs overflow-hidden">
-        <div className="h-[52vh] min-h-[360px] max-h-[560px] overflow-y-auto p-5 sm:p-6 bg-[#F8FAFC]/70 dark:bg-[#0f172a]/70 space-y-4">
+      <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl shadow-xs overflow-hidden">
+        <div className="h-[52vh] min-h-[360px] max-h-[560px] overflow-y-auto p-5 sm:p-6 bg-[#F7F5EF]/70 dark:bg-[#0f172a]/70 space-y-4">
           {loadingHistory ? (
             <div className="flex items-center justify-center py-16">
               <Loader2 className="w-6 h-6 text-[#4F8EF7] animate-spin" />
@@ -285,7 +285,7 @@ function MentorPageContent() {
           ) : messages.length === 0 ? (
             <div className="flex items-end gap-2 animate-in fade-in duration-300">
               <BuddioAvatar />
-              <div className="max-w-[80%] px-4 py-3 bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] text-slate-700 dark:text-slate-300 text-sm leading-relaxed rounded-2xl rounded-bl-md shadow-sm">
+              <div className="max-w-[80%] px-4 py-3 bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] text-slate-700 dark:text-slate-300 text-sm leading-relaxed rounded-2xl rounded-bl-md shadow-sm">
                 {GREETING}
               </div>
             </div>
@@ -300,7 +300,7 @@ function MentorPageContent() {
               ) : (
                 <div key={msg.id} className="flex items-end gap-2 animate-in fade-in duration-300">
                   <BuddioAvatar />
-                  <div className="max-w-[80%] px-4 py-3 bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] text-slate-700 dark:text-slate-300 text-sm leading-relaxed rounded-2xl rounded-bl-md shadow-sm break-words">
+                  <div className="max-w-[80%] px-4 py-3 bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] text-slate-700 dark:text-slate-300 text-sm leading-relaxed rounded-2xl rounded-bl-md shadow-sm break-words">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm, remarkMath]}
                       rehypePlugins={[rehypeKatex]}
@@ -346,7 +346,7 @@ function MentorPageContent() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t("mentor.chatPlaceholder")}
-            className="flex-1 resize-none px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-white dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+            className="flex-1 resize-none px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
           />
           <button
             onClick={() => handleSend()}

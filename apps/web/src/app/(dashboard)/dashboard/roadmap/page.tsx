@@ -182,7 +182,7 @@ function RoadmapPageContent() {
       )}
 
       {selectedTopicId == null ? (
-        <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 sm:p-8">
+        <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 sm:p-8">
           <div className="flex items-center gap-2 mb-1.5">
             <Map className="w-5 h-5 text-[#4F8EF7]" />
             <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base">{t("roadmap.pickTopic")}</h3>
@@ -203,7 +203,7 @@ function RoadmapPageContent() {
               <select
                 value=""
                 onChange={(e) => handleSelectTopic(e.target.value)}
-                className="w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-white dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-100"
+                className="w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-100"
               >
                 <option value="" disabled>
                   {t("roadmap.chooseTopic")}
@@ -236,7 +236,7 @@ function RoadmapPageContent() {
           <Loader2 className="w-8 h-8 text-[#4F8EF7] animate-spin" />
         </div>
       ) : showRoadmapMissing ? (
-        <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-8 sm:p-12 flex flex-col items-center text-center gap-6">
+        <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-8 sm:p-12 flex flex-col items-center text-center gap-6">
           <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155]">
             <Map className="w-8 h-8 text-[#4F8EF7]" />
           </div>
@@ -260,7 +260,7 @@ function RoadmapPageContent() {
         </div>
       ) : roadmap ? (
         <>
-          <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
+          <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
             <div className="relative z-10 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
                 {roadmap.mode === "mock" && (
@@ -326,7 +326,7 @@ function RoadmapPageContent() {
               .map((step) => {
                 const isExpanded = expanded.has(step.id);
                 return (
-                  <div key={step.id} className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl overflow-hidden">
+                  <div key={step.id} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl overflow-hidden">
                     <div className="flex items-center gap-3 p-4">
                       <button
                         onClick={() => toggleStep(step)}
@@ -396,7 +396,7 @@ function RoadmapPageContent() {
       {generating && (
         <>
           <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 animate-in fade-in duration-300" />
-          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-[#172033] rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-6 w-[90%] max-w-sm z-50 animate-in fade-in zoom-in-95 duration-200">
+          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-6 w-[90%] max-w-sm z-50 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center gap-2 pb-3">
               <Sparkles className="w-5 h-5 text-[#4F8EF7] animate-pulse" />
               <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{t("roadmap.generatingTitle")}</h3>

@@ -116,7 +116,7 @@ export default function PengaturanPage() {
   };
 
   const inputClass =
-    "w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-white dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200";
+    "w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200";
   const labelClass =
     "text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider";
 
@@ -139,7 +139,7 @@ export default function PengaturanPage() {
         </p>
       </div>
 
-      <section className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
+      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#4F8EF7]/10 flex items-center justify-center shrink-0">
             <SettingsIcon className="w-5 h-5 text-[#4F8EF7]" />
@@ -217,7 +217,7 @@ export default function PengaturanPage() {
         </form>
       </section>
 
-      <section className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
+      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#4F8EF7]/10 flex items-center justify-center shrink-0">
             <UserIcon className="w-5 h-5 text-[#4F8EF7]" />
@@ -231,7 +231,7 @@ export default function PengaturanPage() {
         <ProfileForm key={user.id} user={user} />
       </section>
 
-      <section className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
+      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#F97316]/10 flex items-center justify-center shrink-0">
             <Lock className="w-5 h-5 text-[#F97316]" />
@@ -314,7 +314,7 @@ function ProfileForm({ user }: { user: User }) {
   const [success, setSuccess] = useState<string | null>(null);
 
   const inputClass =
-    "w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-white dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200";
+    "w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200";
   const labelClass =
     "text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider";
 

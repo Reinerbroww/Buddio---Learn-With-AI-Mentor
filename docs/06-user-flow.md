@@ -492,4 +492,4 @@ Setelah menggunakan Buddio, pengguna harus merasa:
 
 ✔ Aku tahu langkah berikutnya.
 
-✔ Aku tidak belajar sendirian.
+✔ Aku tidak belajar sendirian. 

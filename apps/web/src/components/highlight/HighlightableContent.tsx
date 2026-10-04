@@ -96,7 +96,7 @@ class MateriRenderer extends marked.Renderer {
         const checked = taskCheckbox[1] === "x";
         const content = itemText.replace(/^\[[ x]\]\s*/, "");
         return `<li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-          <span class="mt-0.5 w-5 h-5 rounded-md border-2 ${checked ? "bg-teal-500 border-teal-500 text-white flex items-center justify-center text-[10px]" : "border-slate-300 dark:border-slate-600 bg-white dark:bg-[#172033]"} shrink-0 flex items-center justify-center font-bold text-[10px]">${checked ? "✓" : ""}</span>
+          <span class="mt-0.5 w-5 h-5 rounded-md border-2 ${checked ? "bg-teal-500 border-teal-500 text-white flex items-center justify-center text-[10px]" : "border-slate-300 dark:border-slate-600 bg-[#FCFAF4] dark:bg-[#172033]"} shrink-0 flex items-center justify-center font-bold text-[10px]">${checked ? "✓" : ""}</span>
           <span>${content}</span>
         </li>`;
       }

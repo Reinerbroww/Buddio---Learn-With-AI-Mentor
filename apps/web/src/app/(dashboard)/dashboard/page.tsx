@@ -116,7 +116,7 @@ export default function DashboardPage() {
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex items-center gap-3">
+            <div key={card.label} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${card.color}14`, color: card.color }}>
                 <Icon className="w-5 h-5" />
               </div>
@@ -134,7 +134,7 @@ export default function DashboardPage() {
           {/* Continue Learning */}
           <div className="space-y-4">
             <h3 className="text-xs font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{t("home.continueLearning")}</h3>
-            <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 shadow-xs transition-colors duration-150 relative overflow-hidden group">
+            <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 shadow-xs transition-colors duration-150 relative overflow-hidden group">
               <div className="space-y-5 relative z-10">
                 <div className="h-2.5 w-full bg-slate-100 dark:bg-[#334155] rounded-full overflow-hidden">
                   <div className="h-full bg-[#4F8EF7] rounded-full transition-all duration-500" style={{ width: `${active?.progress_percentage ?? 0}%` }} />
@@ -170,7 +170,7 @@ export default function DashboardPage() {
                   <Link
                     key={topic.id}
                     href={`/dashboard/roadmap?topic=${topic.id}`}
-                    className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl p-5 hover:border-[#4F8EF7]/30 transition-all duration-200 flex flex-col justify-between gap-4"
+                    className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl p-5 hover:border-[#4F8EF7]/30 transition-all duration-200 flex flex-col justify-between gap-4"
                   >
                     <div>
                       <h5 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{topic.title}</h5>
@@ -201,7 +201,7 @@ export default function DashboardPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {aiRecommendations.map((rec) => (
-                <div key={rec.name} className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl p-5 hover:border-[#4F8EF7]/30 transition-colors duration-150 flex flex-col justify-between gap-4 group">
+                <div key={rec.name} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl p-5 hover:border-[#4F8EF7]/30 transition-colors duration-150 flex flex-col justify-between gap-4 group">
                   <div className="space-y-2">
                     <span className="inline-block px-2.5 py-0.5 text-[9px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#1e293b] rounded-full">{rec.tag}</span>
                     <h5 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{rec.name}</h5>
@@ -248,7 +248,7 @@ export default function DashboardPage() {
       {showModal && (
         <>
           <div className="fixed inset-0 bg-slate-950/40 dark:bg-black/60 backdrop-blur-xs z-50 animate-in fade-in duration-300" onClick={() => setShowModal(false)} />
-          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-[#172033] rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-6 w-[90%] max-w-md z-50 animate-in fade-in zoom-in-95 duration-200">
+          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-6 w-[90%] max-w-md z-50 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-[#334155]">
               <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#4F8EF7]" />
@@ -267,7 +267,7 @@ export default function DashboardPage() {
                   value={topicName}
                   onChange={(e) => setTopicName(e.target.value)}
                   placeholder={t("home.topicPlaceholder")}
-                  className="w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-white dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200"
+                  className="w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200"
                 />
               </div>
               <button

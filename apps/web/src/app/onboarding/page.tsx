@@ -54,7 +54,7 @@ export default function OnboardingPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F7F5EF] flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-[#4F8EF7] animate-spin" />
       </div>
     );
@@ -86,8 +86,8 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col relative overflow-hidden">
-      <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+    <div className="min-h-screen bg-[#F7F5EF] text-slate-900 flex flex-col relative overflow-hidden">
+      <header className="sticky top-0 z-50 border-b border-slate-100 bg-[#FCFAF4]/80 backdrop-blur-md">
         <div className="max-w-2xl mx-auto px-4 h-16 flex items-center">
           <BuddioLogo />
         </div>
@@ -122,8 +122,8 @@ export default function OnboardingPage() {
                 onClick={() => setSelected(g.key)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-4 ${
                   isActive
-                    ? "bg-white border-[#4F8EF7] shadow-md"
-                    : "bg-white border-slate-100 hover:border-slate-300"
+                    ? "bg-[#FCFAF4] border-[#4F8EF7] shadow-md"
+                    : "bg-[#FCFAF4] border-slate-100 hover:border-slate-300"
                 }`}
               >
                 <div
@@ -155,7 +155,7 @@ export default function OnboardingPage() {
           })}
         </div>
 
-        <div className="bg-white border border-slate-100 rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
+        <div className="bg-[#FCFAF4] border border-slate-100 rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
           <label className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
             <GraduationCap className="w-4 h-4 text-[#4F8EF7]" /> Your learning goal (optional)
           </label>
@@ -164,7 +164,7 @@ export default function OnboardingPage() {
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
             placeholder="Example: Prepare for SNBT, become fluent in Python, get into university..."
-            className="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-100 text-slate-900 placeholder-slate-400 focus:border-[#4F8EF7] focus:bg-white rounded-xl outline-none transition-all"
+            className="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-100 text-slate-900 placeholder-slate-400 focus:border-[#4F8EF7] focus:bg-[#FCFAF4] rounded-xl outline-none transition-all"
           />
         </div>
 

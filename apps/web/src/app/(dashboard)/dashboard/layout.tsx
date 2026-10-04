@@ -82,7 +82,7 @@ function DashboardLayoutInner({
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0f172a] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F7F5EF] dark:bg-[#0f172a] flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-[#4F8EF7] border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -241,9 +241,9 @@ const navSections = [
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 flex font-sans antialiased transition-colors">
+    <div className="min-h-screen bg-[#F7F5EF] dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 flex font-sans antialiased transition-colors">
       {/* 1. Sidebar - Desktop & Tablet */}
-      <aside className="fixed top-0 bottom-0 left-0 z-30 bg-white dark:bg-[#172033] border-r border-slate-100 dark:border-[#334155] flex flex-col justify-between transition-all duration-300 hidden sm:flex sm:w-20 lg:w-64">
+      <aside className="fixed top-0 bottom-0 left-0 z-30 bg-[#FCFAF4] dark:bg-[#172033] border-r border-slate-100 dark:border-[#334155] flex flex-col justify-between transition-all duration-300 hidden sm:flex sm:w-20 lg:w-64">
         {/* Top Header */}
         <div className="h-16 flex items-center px-6 border-b border-slate-100 dark:border-[#334155] shrink-0">
           {/* On tablet show only the icon */}
@@ -285,7 +285,7 @@ const navSections = [
             onClick={() => setIsMobileOpen(false)}
           />
           {/* Sliding drawer */}
-          <aside className="fixed top-0 bottom-0 left-0 w-64 bg-white dark:bg-[#172033] z-50 shadow-xl flex flex-col justify-between sm:hidden animate-in slide-in-from-left duration-300">
+          <aside className="fixed top-0 bottom-0 left-0 w-64 bg-[#FCFAF4] dark:bg-[#172033] z-50 shadow-xl flex flex-col justify-between sm:hidden animate-in slide-in-from-left duration-300">
             <div className="h-16 flex items-center justify-between px-6 border-b border-slate-100 dark:border-[#334155] shrink-0">
               <Logo collapsed={false} />
               <button
@@ -318,7 +318,7 @@ const navSections = [
       {/* 3. Main Content Container */}
       <div className="flex-1 flex flex-col min-w-0 sm:pl-20 lg:pl-64 min-h-screen">
         {/* Sticky Header */}
-        <header className="sticky top-0 z-20 h-16 bg-white/80 dark:bg-[#0f172a]/80 backdrop-blur-md border-b border-slate-100 dark:border-[#334155] flex items-center justify-between px-4 sm:px-6 transition-colors">
+        <header className="sticky top-0 z-20 h-16 bg-[#FCFAF4]/80 dark:bg-[#0f172a]/80 backdrop-blur-md border-b border-slate-100 dark:border-[#334155] flex items-center justify-between px-4 sm:px-6 transition-colors">
           {isMobileSearchOpen ? (
             <div className="flex-1 flex items-center gap-3 animate-in fade-in duration-200">
               <button
@@ -341,12 +341,12 @@ const navSections = [
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setIsSearchFocused(true)}
                   placeholder={t("dashboard.search")}
-                  className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-[#172033] text-slate-800 dark:text-slate-200 border border-slate-100 dark:border-[#334155] rounded-xl outline-none focus:border-[#4F8EF7] focus:bg-white dark:focus:bg-[#0f172a] transition-all duration-200"
+                  className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-[#172033] text-slate-800 dark:text-slate-200 border border-slate-100 dark:border-[#334155] rounded-xl outline-none focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] transition-all duration-200"
                   autoFocus
                 />
 
                 {isSearchFocused && (
-                  <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-3 z-30 animate-in fade-in slide-in-from-top-1 duration-200">
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-3 z-30 animate-in fade-in slide-in-from-top-1 duration-200">
                     <div className="px-4 pb-2 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                       {searchQuery ? t("dashboard.searchResults") : t("dashboard.popularTopics")}
                     </div>
@@ -410,11 +410,11 @@ const navSections = [
                       setIsProfileMenuOpen(false);
                     }}
                     placeholder={t("dashboard.search")}
-                    className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-[#172033] hover:bg-slate-100/70 dark:hover:bg-[#334155] focus:bg-white dark:focus:bg-[#0f172a] text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] rounded-xl outline-none transition-all duration-200"
+                    className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-[#172033] hover:bg-slate-100/70 dark:hover:bg-[#334155] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] rounded-xl outline-none transition-all duration-200"
                   />
 
                   {isSearchFocused && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-3 z-30 animate-in fade-in slide-in-from-top-1 duration-200">
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-3 z-30 animate-in fade-in slide-in-from-top-1 duration-200">
                       <div className="px-4 pb-2 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                         {searchQuery ? t("dashboard.searchResults") : t("dashboard.popularTopics")}
                       </div>
@@ -489,7 +489,7 @@ const navSections = [
                   </button>
 
                   {isNotificationOpen && (
-                    <div className="absolute right-0 top-full mt-2 w-80 bg-white dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-3 z-30 animate-in fade-in slide-in-from-top-1 duration-200">
+                    <div className="absolute right-0 top-full mt-2 w-80 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-3 z-30 animate-in fade-in slide-in-from-top-1 duration-200">
                       <div className="px-4 py-2 border-b border-slate-50 dark:border-[#334155] flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">{t("dashboard.notifications")}</span>
                         <button 
@@ -556,7 +556,7 @@ const navSections = [
                   </button>
 
                   {isProfileMenuOpen && (
-                    <div className="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-2 z-30 animate-in fade-in slide-in-from-top-1 duration-200">
+                    <div className="absolute right-0 top-full mt-2 w-56 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-2 z-30 animate-in fade-in slide-in-from-top-1 duration-200">
                       <div className="px-4 py-3 border-b border-slate-50 dark:border-[#334155] flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-[#4F8EF7] text-white flex items-center justify-center font-bold text-sm select-none shrink-0">
                           {initials}

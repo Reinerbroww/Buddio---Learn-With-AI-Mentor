@@ -93,7 +93,7 @@ export default function PilihTopikPage() {
           value={searchVal}
           onChange={handleSearchChange}
           placeholder={t("topik.searchPlaceholder")}
-          className="w-full pl-11 pr-5 py-4 text-base bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] rounded-xl outline-none shadow-xs focus:shadow-md transition-all duration-200 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+          className="w-full pl-11 pr-5 py-4 text-base bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] rounded-xl outline-none shadow-xs focus:shadow-md transition-all duration-200 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
         />
         {searchVal && (
           <button
@@ -127,7 +127,7 @@ export default function PilihTopikPage() {
                 className={`p-5 rounded-xl border text-left flex flex-col justify-between gap-4 transition-all duration-300 cursor-pointer group ${
                   isSelected
                     ? "border-[#4F8EF7] bg-[#4F8EF7]/5 shadow-sm"
-                    : "border-slate-100 dark:border-[#334155] bg-white dark:bg-[#172033] hover:border-slate-300 dark:hover:border-[#334155]"
+                    : "border-slate-100 dark:border-[#334155] bg-[#FCFAF4] dark:bg-[#172033] hover:border-slate-300 dark:hover:border-[#334155]"
                 }`}
               >
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors shrink-0 ${

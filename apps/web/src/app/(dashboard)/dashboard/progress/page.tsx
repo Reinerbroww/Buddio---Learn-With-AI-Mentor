@@ -83,7 +83,7 @@ export default function ProgressPage() {
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex items-center gap-3">
+            <div key={card.label} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${card.color}14`, color: card.color }}>
                 <Icon className="w-5 h-5" />
               </div>
@@ -114,7 +114,7 @@ export default function ProgressPage() {
           <h3 className="text-xs font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{t("progress.perTopic")}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {items.map((item) => (
-              <div key={item.topic_id} className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div key={item.topic_id} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-4">
                     <h5 className="font-bold text-slate-900 dark:text-slate-100 text-sm leading-snug">{item.topic_title}</h5>

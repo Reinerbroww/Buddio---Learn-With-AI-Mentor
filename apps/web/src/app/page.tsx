@@ -65,9 +65,9 @@ const MAP_STEPS = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-[#F7F5EF] text-slate-900 flex flex-col overflow-x-hidden">
       {/* Sticky Navbar */}
-      <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-slate-100 bg-[#FCFAF4]/80 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <BuddioLogo />
 
@@ -106,7 +106,7 @@ export default function Home() {
           <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-24 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             {/* Hero copy */}
             <div className="flex-1 space-y-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-slate-100 rounded-full text-xs font-semibold text-slate-600 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FCFAF4] border border-slate-100 rounded-full text-xs font-semibold text-slate-600 shadow-sm">
                 <GraduationCap className="w-3.5 h-3.5 text-[#4F8EF7]" />
                 Your learning workspace
               </div>
@@ -133,7 +133,7 @@ export default function Home() {
                 </Link>
                 <a
                   href="#fitur"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 bg-white border border-slate-200 text-slate-700 font-semibold text-sm rounded-xl hover:bg-slate-50 transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 bg-[#FCFAF4] border border-slate-200 text-slate-700 font-semibold text-sm rounded-xl hover:bg-slate-50 transition-colors duration-150"
                 >
                   See How it Works
                 </a>
@@ -157,7 +157,7 @@ export default function Home() {
 
             {/* Hero visual — learning map */}
             <div className="flex-1 w-full max-w-md lg:max-w-none">
-              <div className="bg-white border border-slate-100 rounded-2xl shadow-sm p-6 space-y-5">
+              <div className="bg-[#FCFAF4] border border-slate-100 rounded-2xl shadow-sm p-6 space-y-5">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div>
                     <p className="text-sm font-bold text-slate-900">Machine Learning</p>
@@ -205,7 +205,7 @@ export default function Home() {
         </section>
 
         {/* Trust bar */}
-        <section className="border-y border-slate-100 bg-white">
+        <section className="border-y border-slate-100 bg-[#FCFAF4]">
           <div className="max-w-6xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             <div className="space-y-0.5">
               <p className="text-2xl font-bold text-slate-900">4.8/5</p>
@@ -250,7 +250,7 @@ export default function Home() {
               return (
                 <div
                   key={feature.title}
-                  className="bg-white border border-slate-100 rounded-2xl p-6 hover:border-[#4F8EF7]/30 transition-colors duration-150 group"
+                  className="bg-[#FCFAF4] border border-slate-100 rounded-2xl p-6 hover:border-[#4F8EF7]/30 transition-colors duration-150 group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#4F8EF7] flex items-center justify-center">
                     <Icon className="w-6 h-6" />
@@ -264,7 +264,7 @@ export default function Home() {
         </section>
 
         {/* How it works */}
-        <section id="cara-kerja" className="bg-white border-y border-slate-100">
+        <section id="cara-kerja" className="bg-[#FCFAF4] border-y border-slate-100">
           <div className="max-w-6xl mx-auto px-4 py-20 sm:py-24">
             <div className="text-center space-y-3 max-w-2xl mx-auto">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4F8EF7] uppercase tracking-wider">
@@ -278,7 +278,7 @@ export default function Home() {
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
               {STEPS.map((step, i) => (
-                <div key={step.number} className="relative bg-[#F8FAFC] border border-slate-100 rounded-2xl p-7">
+                <div key={step.number} className="relative bg-[#F7F5EF] border border-slate-100 rounded-2xl p-7">
                   <div className="flex items-center gap-3">
                     <span className="w-9 h-9 rounded-xl bg-[#4F8EF7] text-white text-sm font-bold flex items-center justify-center">
                       {step.number}
@@ -309,7 +309,7 @@ export default function Home() {
             </p>
             <Link
               href="/register"
-              className="mt-8 inline-flex items-center gap-2 px-8 py-4 bg-white text-[#4F8EF7] font-bold text-sm rounded-xl shadow-sm hover:bg-slate-50 transition-colors duration-150 group"
+              className="mt-8 inline-flex items-center gap-2 px-8 py-4 bg-[#FCFAF4] text-[#4F8EF7] font-bold text-sm rounded-xl shadow-sm hover:bg-slate-50 transition-colors duration-150 group"
             >
               Start Learning Free
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-200" />
@@ -319,7 +319,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer id="tentang" className="bg-white border-t border-slate-100">
+      <footer id="tentang" className="bg-[#FCFAF4] border-t border-slate-100">
         <div className="max-w-6xl mx-auto px-4 py-12 flex flex-col items-center gap-6 text-center">
           <BuddioLogo size="sm" />
           <p className="text-sm text-slate-500 max-w-md">
