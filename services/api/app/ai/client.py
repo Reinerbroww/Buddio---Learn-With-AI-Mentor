@@ -102,13 +102,20 @@ def _is_gemini_available() -> bool:
 
 
 _gemini_client_instance = None
+GEMINI_API_VERSION = "v1beta"
 
 
 def _gemini_client():
     global _gemini_client_instance
     if _gemini_client_instance is None:
         from google import genai
-        _gemini_client_instance = genai.Client(api_key=settings.GEMINI_API_KEY)
+        from google.genai import types
+        # Pin the API version: newer SDK releases default to "v1", where models such as
+        # gemini-flash-lite-latest (and structured output) return 404 NOT_FOUND.
+        _gemini_client_instance = genai.Client(
+            api_key=settings.GEMINI_API_KEY,
+            http_options=types.HttpOptions(api_version=GEMINI_API_VERSION),
+        )
     return _gemini_client_instance
 
 

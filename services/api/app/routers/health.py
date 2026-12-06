@@ -30,8 +30,12 @@ def debug_ai():
     result = {"key_set": bool(settings.GEMINI_API_KEY), "model": settings.GEMINI_MODEL}
     try:
         from google import genai
+        from app.ai.client import _gemini_client, GEMINI_API_VERSION
         result["import_ok"] = True
-        client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        result["sdk_version"] = getattr(genai, "__version__", "?")
+        result["api_version"] = GEMINI_API_VERSION
+        # Same client the app uses, so this reflects what lessons and chat actually hit.
+        client = _gemini_client()
         result["client_ok"] = True
         from google.genai import types
         resp = client.models.generate_content(
