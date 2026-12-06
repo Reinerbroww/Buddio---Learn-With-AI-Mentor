@@ -34,7 +34,8 @@ class MentorService:
 
     def chat(self, user: User, topic_id: int, message: str) -> dict:
         topic = self._get_owned_topic(user, topic_id)
-        remaining = UsageService(self.db).check_and_decrement(user, "chat")
+        usage = UsageService(self.db)
+        usage.ensure_available(user, "chat")
 
         session = self._session_for_topic(user, topic)
         history_rows = (
@@ -46,15 +47,22 @@ class MentorService:
         )
         history = [{"role": m.role, "content": m.message} for m in reversed(history_rows)]
 
-        user_msg = ChatMessage(session_id=session.id, role="user", message=message)
-        self.db.add(user_msg)
-
         answer, token_usage, mode = buddio_ai.chat(
             message=message,
             history=history,
             grade_level=user.grade_level or "sma",
             topic_title=topic.title,
         )
+        if mode == "unavailable":
+            # Nothing is saved and no quota is used, so the user can simply resend.
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Mentor AI sedang sibuk. Coba kirim lagi sebentar lagi.",
+            )
+        remaining = usage.check_and_decrement(user, "chat")
+
+        user_msg = ChatMessage(session_id=session.id, role="user", message=message)
+        self.db.add(user_msg)
 
         assistant_msg = ChatMessage(
             session_id=session.id, role="assistant", message=answer, token_usage=token_usage

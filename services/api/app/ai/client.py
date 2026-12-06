@@ -373,7 +373,12 @@ class BuddioAI:
         grade_level: str = "sma",
         topic_title: str = "",
     ) -> Tuple[str, int, str]:
-        """Returns (answer, token_usage, mode)."""
+        """Returns (answer, token_usage, mode).
+
+        mode is "gemini", "mock" (no API key configured) or "unavailable" (Gemini is
+        configured but failed). A canned reply on failure would ignore the question and
+        look identical every time, so callers should surface "unavailable" as an error.
+        """
         if not _is_gemini_available():
             return mock_ai.mock_chat(message, topic_title), 0, "mock"
 
@@ -416,8 +421,8 @@ class BuddioAI:
                 raise ValueError("Empty Gemini response")
             return answer, token_usage, "gemini"
         except Exception as exc:  # noqa: BLE001
-            logger.warning("Gemini chat failed, falling back to mock: %s", exc)
-            return mock_ai.mock_chat(message, topic_title), 0, "mock"
+            logger.warning("Gemini chat failed: %s", exc)
+            return "", 0, "unavailable"
 
     def generate_roadmap(self, topic_title: str, grade_level: str = "sma", goal: str = "") -> Tuple[dict, str]:
         """Returns (roadmap_dict, mode)."""

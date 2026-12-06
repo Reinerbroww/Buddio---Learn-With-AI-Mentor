@@ -44,6 +44,21 @@ class UsageService:
             "limits": LIMITS,
         }
 
+    def ensure_available(self, user: User, action: str) -> None:
+        """Raise 429 if the daily quota for `action` is used up, without consuming it."""
+        usage = self._ensure_today(user)
+        used = getattr(usage, f"{action}_used")
+        if used >= LIMITS[action]:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail={
+                    "message": "Kuota AI harianmu sudah habis. Silakan coba lagi besok.",
+                    "action": action,
+                    "remaining": 0,
+                    "reset_date": str(usage.reset_date),
+                },
+            )
+
     def check_and_decrement(self, user: User, action: str) -> int:
         """Check quota for `action` (chat|roadmap|quiz) and consume one unit.
 
