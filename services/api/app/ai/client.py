@@ -6,6 +6,7 @@ rule-based mock generators so the app always works end-to-end.
 import json
 import logging
 import re
+import time
 from typing import List, Dict, Optional, Tuple
 
 from app.core.config import settings
@@ -111,16 +112,120 @@ def _gemini_client():
     return _gemini_client_instance
 
 
-def _generate_json(prompt: str, max_tokens: int = 2048, temperature: float = 0.6, system_instruction: Optional[str] = None) -> dict:
-    """Call Gemini and parse a JSON object from the response."""
+# Structured-output schemas. Passing these to Gemini makes it emit JSON that
+# matches the shape exactly, which removes most structural breakage (missing
+# commas, stray `\n` between fields) seen on long generations.
+_STR = {"type": "STRING"}
+
+LESSON_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "content": _STR,
+        "videos": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {"title": _STR, "url": _STR, "description": _STR},
+                "required": ["title", "url"],
+            },
+        },
+    },
+    "required": ["content", "videos"],
+    "property_ordering": ["content", "videos"],
+}
+
+ROADMAP_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "title": _STR,
+        "difficulty": {"type": "STRING", "enum": ["Mudah", "Menengah", "Sulit"]},
+        "estimated_hours": {"type": "NUMBER"},
+        "steps": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {"order_number": {"type": "INTEGER"}, "title": _STR, "description": _STR},
+                "required": ["order_number", "title", "description"],
+                "property_ordering": ["order_number", "title", "description"],
+            },
+        },
+    },
+    "required": ["title", "difficulty", "estimated_hours", "steps"],
+    "property_ordering": ["title", "difficulty", "estimated_hours", "steps"],
+}
+
+QUIZ_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "title": _STR,
+        "questions": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "question": _STR,
+                    "options": {"type": "ARRAY", "items": _STR},
+                    "answer_index": {"type": "INTEGER"},
+                    "explanation": _STR,
+                },
+                "required": ["question", "options", "answer_index", "explanation"],
+                "property_ordering": ["question", "options", "answer_index", "explanation"],
+            },
+        },
+    },
+    "required": ["title", "questions"],
+    "property_ordering": ["title", "questions"],
+}
+
+# The lesson prompt asks for 20k-35k characters. Below MIN_LESSON_CHARS we retry;
+# below MIN_USABLE_LESSON_CHARS a reply is treated as broken and never kept.
+MIN_LESSON_CHARS = 8000
+MIN_USABLE_LESSON_CHARS = 1500
+
+# Waits (seconds) before retrying a temporarily unavailable / rate-limited call.
+_RETRY_DELAYS = (2, 5)
+
+
+def _is_transient(exc: Exception) -> bool:
+    """True for errors worth retrying: 503 'high demand', 500s, 429 rate limits."""
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    try:
+        code = int(code)
+    except (TypeError, ValueError):
+        return False
+    return code == 429 or code >= 500
+
+
+def _call_gemini(**kwargs):
+    """generate_content with a short backoff on transient server errors."""
     client = _gemini_client()
+    for attempt in range(len(_RETRY_DELAYS) + 1):
+        try:
+            return client.models.generate_content(**kwargs)
+        except Exception as exc:  # noqa: BLE001
+            if attempt >= len(_RETRY_DELAYS) or not _is_transient(exc):
+                raise
+            delay = _RETRY_DELAYS[attempt]
+            logger.info("Gemini busy (%s), retrying in %ss", getattr(exc, "code", "?"), delay)
+            time.sleep(delay)
+
+
+def _generate_json(
+    prompt: str,
+    max_tokens: int = 2048,
+    temperature: float = 0.6,
+    system_instruction: Optional[str] = None,
+    response_schema: Optional[dict] = None,
+) -> dict:
+    """Call Gemini and parse a JSON object from the response."""
     from google.genai import types
-    resp = client.models.generate_content(
+    resp = _call_gemini(
         model=settings.GEMINI_MODEL,
         contents=prompt,
         config=types.GenerateContentConfig(
             system_instruction=system_instruction or SYSTEM_PROMPT,
             response_mime_type="application/json",
+            response_schema=response_schema,
             max_output_tokens=max_tokens,
             temperature=temperature,
         ),
@@ -147,12 +252,13 @@ def _repair_json_strings(text: str) -> str:
 
     Runs only when strict ``json.loads`` already failed. Restores:
     - raw control characters (literal newline/tab) inside a string -> ``\\uXXXX``
+    - a literal ``\\n``/``\\t`` written between tokens (outside strings) -> a space
     - a backslash before a non-JSON-escape character (e.g. unescaped LaTeX ``\\eta``,
       ``\\sqrt``, ``\\mu``) so it survives parsing as the literal ``\\eta`` etc.
 
     Valid JSON escapes (``\\"``, ``\\\\``, ``\\/``, ``\\b``, ``\\f``, ``\\n``,
     ``\\r``, ``\\t``, ``\\uXXXX``) are kept as-is so real newlines/tabs are never
-    mangled. Structural whitespace outside strings is untouched.
+    mangled.
     """
     valid_escapes = '"\\/bfnrtu'
     out = []
@@ -185,6 +291,12 @@ def _repair_json_strings(text: str) -> str:
                 out.append(ch)
             i += 1
         else:
+            # Outside a string a backslash is never valid JSON. The model sometimes
+            # writes a literal backslash-n / backslash-t between fields; treat it as whitespace.
+            if ch == "\\" and i + 1 < n and text[i + 1] in "ntr":
+                out.append(" ")
+                i += 2
+                continue
             if ch == '"':
                 in_string = True
             out.append(ch)
@@ -290,7 +402,7 @@ class BuddioAI:
             sys_prompt = sys_prompt + TUTOR_PROMPT
         try:
             from google.genai import types
-            resp = _gemini_client().models.generate_content(
+            resp = _call_gemini(
                 model=settings.GEMINI_MODEL,
                 contents=prompt,
                 config=types.GenerateContentConfig(
@@ -339,7 +451,9 @@ class BuddioAI:
         )
         
         try:
-            data = _generate_json(prompt, max_tokens=4096, system_instruction=roadmap_sys_prompt)
+            data = _generate_json(
+                prompt, max_tokens=4096, system_instruction=roadmap_sys_prompt, response_schema=ROADMAP_SCHEMA
+            )
             data.setdefault("steps", [])
             return data, "gemini"
         except Exception as exc:  # noqa: BLE001
@@ -359,7 +473,7 @@ class BuddioAI:
             "Tulis semua dalam Bahasa Indonesia."
         )
         try:
-            data = _generate_json(prompt, max_tokens=4096)
+            data = _generate_json(prompt, max_tokens=4096, response_schema=QUIZ_SCHEMA)
             data.setdefault("questions", [])
             data["questions"] = data["questions"][:count]
             return data, "gemini"
@@ -463,24 +577,33 @@ class BuddioAI:
             "- Target total konten 20.000-35.000 karakter (materi yang benar-benar full dan mengajar)."
         )
 
-        # Long, rich generation (up to 16k tokens) is <100% reliable at emitting valid
-        # JSON — Gemini occasionally returns malformed structure (missing comma/brace)
-        # which a lenient string-repair cannot fix. Retry a few times before falling
-        # back to the coherent mock lesson so users rarely see a short generic reply.
-        last_exc: Optional[Exception] = None
+        # Long generation is not fully reliable: the model sometimes errors out or
+        # writes far less than asked. Retry when a reply is short; if no attempt
+        # reaches the target, keep the longest real lesson (topic-specific beats the
+        # generic template). The template is used only when Gemini gave nothing.
+        best: Optional[dict] = None
         for attempt in range(3):
             try:
-                data = _generate_json(prompt, max_tokens=16384, system_instruction=lesson_sys_prompt)
-                raw_content = data.get("content", "")
-                if not raw_content or len(raw_content) < 400:
-                    raise ValueError("Generated lesson too short to be useful")
-                data["content"] = _sanitize_and_validate_lesson_content(raw_content, step_title, topic_title)
-                data.setdefault("videos", [])
-                return data, "gemini"
+                data = _generate_json(
+                    prompt, max_tokens=16384, system_instruction=lesson_sys_prompt, response_schema=LESSON_SCHEMA
+                )
             except Exception as exc:  # noqa: BLE001
-                last_exc = exc
                 logger.warning("Gemini lesson attempt %d failed: %s", attempt + 1, exc)
-        return mock_ai.mock_lesson(step_title, topic_title), "mock"
+                continue
+            raw_content = (data.get("content") or "").strip()
+            if len(raw_content) >= MIN_USABLE_LESSON_CHARS and (
+                best is None or len(raw_content) > len(best["content"])
+            ):
+                data["content"] = raw_content
+                best = data
+            if len(raw_content) >= MIN_LESSON_CHARS:
+                break
+            logger.warning("Gemini lesson attempt %d too short (%d chars)", attempt + 1, len(raw_content))
+        if best is None:
+            return mock_ai.mock_lesson(step_title, topic_title), "mock"
+        best["content"] = _sanitize_and_validate_lesson_content(best["content"], step_title, topic_title)
+        best.setdefault("videos", [])
+        return best, "gemini"
 
 
 buddio_ai = BuddioAI()
