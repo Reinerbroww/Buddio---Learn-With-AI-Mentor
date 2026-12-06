@@ -3,7 +3,8 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Send, Sparkles, Trash2, Loader2, GraduationCap, ArrowRight } from "lucide-react";
+import { Send, Trash2, Loader2, GraduationCap, ArrowRight, AlertCircle, X, ChevronDown } from "lucide-react";
+import { ConfirmDialog } from "@/components/ui/Dialog";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -11,8 +12,6 @@ import rehypeKatex from "rehype-katex";
 import api, { ApiError } from "@/services/api";
 import type { ChatHistory, ChatMessageItem, ChatResponse, Topic } from "@/lib/types";
 import { useLanguage } from "@/context/LanguageContext";
-
-const GREETING = "Hello! I'm Buddio, your study mentor. What would you like to ask today?";
 
 function BuddioAvatar({ className = "w-7 h-7 text-[10px]" }: { className?: string }) {
   return (
@@ -41,7 +40,9 @@ function MentorPageContent() {
   const [sending, setSending] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,6 +92,14 @@ function MentorPageContent() {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, sending, loadingHistory]);
+
+  // Grow the composer with its content (up to ~5 lines).
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
+  }, [input]);
 
   const handleSend = useCallback(async (overrideText?: string) => {
     const text = (overrideText !== undefined ? overrideText : input).trim();
@@ -167,6 +176,7 @@ function MentorPageContent() {
     try {
       await api.delete(`/mentor/history/${selectedTopicId}`);
       setMessages([]);
+      setConfirmDelete(false);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : t("mentor.deleteFail"));
     } finally {
@@ -188,7 +198,7 @@ function MentorPageContent() {
     return (
       <div className="max-w-4xl mx-auto py-6 sm:py-8 space-y-8 animate-in fade-in duration-300">
         {error && (
-          <div className="text-xs bg-rose-50 border border-rose-200 text-rose-600 rounded-xl px-4 py-3">
+          <div role="alert" className="text-sm bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 rounded-xl px-4 py-3">
             {error}
           </div>
         )}
@@ -214,38 +224,26 @@ function MentorPageContent() {
     );
   }
 
+  const topicTitle = topics.find((tp) => tp.id === selectedTopicId)?.title ?? "";
+  const suggestions = [t("mentor.suggest1", { topic: topicTitle }), t("mentor.suggest2", { topic: topicTitle }), t("mentor.suggest3", { topic: topicTitle })];
+  const outOfQuota = remaining === 0;
+
   return (
-    <div className="max-w-4xl mx-auto py-6 sm:py-8 space-y-8 animate-in fade-in duration-300">
-      <div className="flex items-center gap-3 border-b border-slate-100 dark:border-[#334155] pb-6">
-        <div className="w-11 h-11 rounded-2xl bg-[#4F8EF7] text-white flex items-center justify-center shadow-md shrink-0">
-          <Sparkles className="w-5 h-5" />
-        </div>
-        <div className="space-y-0.5">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-sans">
-            {t("mentor.title")}
-          </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-sans">
-            {t("mentor.subtitle")}
-          </p>
-        </div>
-      </div>
-
-      {error && (
-        <div className="text-xs bg-rose-50 border border-rose-200 text-rose-600 rounded-xl px-4 py-3">
-          {error}
-        </div>
-      )}
-
-      <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1.5 min-w-0">
-          <label htmlFor="topic-select" className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">
-            {t("mentor.pickTopic")}
-          </label>
+    // Fill the viewport (minus app header, page padding and the phone tab bar) so the composer is always visible.
+    <div className="max-w-4xl mx-auto flex flex-col gap-3 h-[calc(100dvh-4rem-7.5rem)] sm:h-[calc(100dvh-4rem-3rem)] lg:h-[calc(100dvh-4rem-4rem)] min-h-[420px]">
+      {/* Toolbar: topic + status + history */}
+      <div className="flex items-center gap-2 shrink-0">
+        <div className="relative flex-1 min-w-0 sm:flex-none">
+          <label htmlFor="topic-select" className="sr-only">{t("mentor.pickTopic")}</label>
           <select
             id="topic-select"
             value={selectedTopicId ?? ""}
-            onChange={(e) => setSelectedTopicId(Number(e.target.value))}
-            className="w-full sm:w-72 px-4 py-2.5 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-800 dark:text-slate-100 cursor-pointer"
+            onChange={(e) => {
+              setError(null);
+              setSelectedTopicId(Number(e.target.value));
+            }}
+            disabled={sending}
+            className="appearance-none w-full sm:w-72 pl-3.5 pr-9 py-2.5 text-sm font-medium bg-white dark:bg-[#172033] border border-slate-200 dark:border-[#334155] focus:border-[#4F8EF7] focus:ring-4 focus:ring-[#4F8EF7]/15 rounded-xl outline-none text-slate-800 dark:text-slate-100 truncate"
           >
             {topics.map((tt) => (
               <option key={tt.id} value={tt.id}>
@@ -253,54 +251,84 @@ function MentorPageContent() {
               </option>
             ))}
           </select>
+          <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="hidden sm:flex items-center gap-2 flex-1 min-w-0">
           {remaining !== null && (
-            <span className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] rounded-full px-3 py-1.5">
-              {t("mentor.chatQuotaLeft")} <b className="text-slate-900 dark:text-slate-100">{remaining}</b>
+            <span className="text-xs text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-[#172033] border border-slate-200 dark:border-[#334155] rounded-full px-3 py-1.5 whitespace-nowrap">
+              {t("mentor.quotaLeftShort", { n: remaining })}
             </span>
           )}
           {lastMode === "mock" && (
-            <span className="text-[10px] font-bold text-[#4F8EF7] bg-[#4F8EF7]/8 border border-[#4F8EF7]/20 rounded-full px-3 py-1.5 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 rounded-full px-3 py-1.5">
               {t("mentor.demoMode")}
             </span>
           )}
-          <button
-            onClick={handleDeleteHistory}
-            disabled={deleting || messages.length === 0}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold text-rose-500 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
-            {t("mentor.deleteHistory")}
-          </button>
         </div>
+        <button
+          onClick={() => setConfirmDelete(true)}
+          disabled={deleting || sending || messages.length === 0}
+          aria-label={t("mentor.deleteHistory")}
+          title={t("mentor.deleteHistory")}
+          className="inline-flex items-center gap-2 h-10 px-3 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl transition-colors disabled:opacity-40 disabled:pointer-events-none shrink-0"
+        >
+          <Trash2 className="w-4 h-4" />
+          <span className="hidden sm:inline">{t("mentor.deleteHistory")}</span>
+        </button>
       </div>
 
-      <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl shadow-xs overflow-hidden">
-        <div className="h-[52vh] min-h-[360px] max-h-[560px] overflow-y-auto p-5 sm:p-6 bg-[#F7F5EF]/70 dark:bg-[#0f172a]/70 space-y-4">
+      {error && (
+        <div role="alert" className="flex items-start gap-2 text-sm bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 rounded-xl px-4 py-3 shrink-0">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span className="flex-1">{error}</span>
+          <button onClick={() => setError(null)} aria-label={t("common.close")} className="shrink-0"><X className="w-4 h-4" /></button>
+        </div>
+      )}
+
+      {/* Chat window */}
+      <div className="flex-1 min-h-0 flex flex-col bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl overflow-hidden">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4" aria-live="polite">
           {loadingHistory ? (
-            <div className="flex items-center justify-center py-16">
+            <div className="flex items-center justify-center h-full">
               <Loader2 className="w-6 h-6 text-[#4F8EF7] animate-spin" />
             </div>
-          ) : messages.length === 0 ? (
-            <div className="flex items-end gap-2 animate-in fade-in duration-300">
-              <BuddioAvatar />
-              <div className="max-w-[80%] px-4 py-3 bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] text-slate-700 dark:text-slate-300 text-sm leading-relaxed rounded-2xl rounded-bl-md shadow-sm">
-                {GREETING}
+          ) : messages.length === 0 && !sending ? (
+            <div className="space-y-5">
+              <div className="flex items-end gap-2">
+                <BuddioAvatar />
+                <div className="max-w-[85%] px-4 py-3 bg-white dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] text-slate-700 dark:text-slate-300 text-sm leading-relaxed rounded-2xl rounded-bl-md">
+                  {t("mentor.greeting")}
+                </div>
               </div>
+              {!outOfQuota && (
+                <div className="pl-9 space-y-2">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t("mentor.suggestTitle")}</p>
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+                    {suggestions.map((sug) => (
+                      <button
+                        key={sug}
+                        onClick={() => handleSend(sug)}
+                        className="text-left text-sm px-3.5 py-2 rounded-xl border border-[#4F8EF7]/25 text-[#3B76E6] dark:text-[#93c5fd] bg-[#4F8EF7]/5 hover:bg-[#4F8EF7]/10 transition-colors"
+                      >
+                        {sug}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             messages.map((msg) =>
               msg.role === "user" ? (
-                <div key={msg.id} className="flex justify-end animate-in fade-in duration-300">
-                  <div className="max-w-[80%] px-4 py-3 bg-[#4F8EF7] text-white text-sm leading-relaxed rounded-2xl rounded-br-md shadow-sm whitespace-pre-wrap break-words">
+                <div key={msg.id} className="flex justify-end">
+                  <div className="max-w-[85%] px-4 py-3 bg-[#4F8EF7] text-white text-sm leading-relaxed rounded-2xl rounded-br-md whitespace-pre-wrap break-words">
                     {msg.message}
                   </div>
                 </div>
               ) : (
-                <div key={msg.id} className="flex items-end gap-2 animate-in fade-in duration-300">
+                <div key={msg.id} className="flex items-end gap-2">
                   <BuddioAvatar />
-                  <div className="max-w-[80%] px-4 py-3 bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] text-slate-700 dark:text-slate-300 text-sm leading-relaxed rounded-2xl rounded-bl-md shadow-sm break-words">
+                  <div className="max-w-[85%] min-w-0 px-4 py-3 bg-white dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] text-slate-700 dark:text-slate-300 text-sm leading-relaxed rounded-2xl rounded-bl-md break-words">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm, remarkMath]}
                       rehypePlugins={[rehypeKatex]}
@@ -336,27 +364,68 @@ function MentorPageContent() {
               )
             )
           )}
+          {sending && (
+            <div className="flex items-end gap-2" role="status">
+              <BuddioAvatar />
+              <div className="px-4 py-3 bg-white dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] rounded-2xl rounded-bl-md flex items-center gap-1.5">
+                <span className="sr-only">{t("mentor.thinking")}</span>
+                <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.3s]" />
+                <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.15s]" />
+                <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce" />
+              </div>
+            </div>
+          )}
           <div ref={messagesEndRef} />
         </div>
 
-        <div className="border-t border-slate-100 dark:border-[#334155] p-4 flex items-end gap-3">
-          <textarea
-            rows={1}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={t("mentor.chatPlaceholder")}
-            className="flex-1 resize-none px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
-          />
-          <button
-            onClick={() => handleSend()}
-            disabled={sending || !input.trim() || remaining === 0}
-            className="inline-flex items-center justify-center w-11 h-11 shrink-0 bg-[#4F8EF7] text-white rounded-xl shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            {sending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
-          </button>
-        </div>
+        {/* Composer */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSend();
+          }}
+          className="border-t border-slate-100 dark:border-[#334155] p-3 sm:p-4 shrink-0"
+        >
+          {outOfQuota && (
+            <p className="mb-2 text-xs text-rose-600 dark:text-rose-400">{t("mentor.quotaExhausted")}</p>
+          )}
+          <div className="flex items-end gap-2">
+            <label htmlFor="mentor-input" className="sr-only">{t("mentor.chatPlaceholder")}</label>
+            <textarea
+              id="mentor-input"
+              ref={inputRef}
+              rows={1}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              disabled={outOfQuota}
+              placeholder={t("mentor.chatPlaceholder")}
+              className="flex-1 resize-none px-4 py-3 text-base sm:text-sm bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-[#334155] focus:border-[#4F8EF7] focus:ring-4 focus:ring-[#4F8EF7]/15 rounded-xl outline-none transition-colors text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={sending || !input.trim() || outOfQuota}
+              aria-label={t("mentor.send")}
+              className="inline-flex items-center justify-center w-12 h-12 shrink-0 bg-[#4F8EF7] hover:bg-[#3B76E6] text-white rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              {sending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+            </button>
+          </div>
+          <p className="hidden sm:block mt-1.5 text-[11px] text-slate-400 dark:text-slate-500">{t("mentor.inputHint")}</p>
+        </form>
       </div>
+
+      <ConfirmDialog
+        open={confirmDelete}
+        tone="danger"
+        title={t("mentor.deleteConfirmTitle")}
+        description={t("mentor.deleteConfirmDesc")}
+        confirmLabel={t("mentor.deleteConfirmBtn")}
+        cancelLabel={t("common.cancel")}
+        busy={deleting}
+        onConfirm={handleDeleteHistory}
+        onCancel={() => setConfirmDelete(false)}
+      />
     </div>
   );
 }

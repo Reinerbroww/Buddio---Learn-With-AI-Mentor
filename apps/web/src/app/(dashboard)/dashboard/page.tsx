@@ -2,7 +2,9 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Sparkles, GraduationCap, ArrowRight, X, Play, Loader2, Flame, Clock, Target, Zap } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Plus, Sparkles, GraduationCap, ArrowRight, Play, Loader2, Flame, Clock, Target, Zap, AlertCircle, RotateCw } from "lucide-react";
+import { Dialog } from "@/components/ui/Dialog";
 import api, { ApiError } from "@/services/api";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,6 +13,7 @@ import type { ProgressStat, Topic } from "@/lib/types";
 export default function DashboardPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
+  const router = useRouter();
   const [topics, setTopics] = useState<Topic[]>([]);
   const [stats, setStats] = useState<ProgressStat | null>(null);
   const [loading, setLoading] = useState(true);
@@ -18,40 +21,54 @@ export default function DashboardPage() {
   const [topicName, setTopicName] = useState("");
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [modalError, setModalError] = useState<string | null>(null);
 
-  const loadData = useCallback(() => {
+  const fetchData = useCallback(() => {
     Promise.all([
       api.get<Topic[]>("/topics"),
       api.get<ProgressStat>("/progress/statistics"),
     ])
-      .then(([t, s]) => {
-        setTopics(t);
-        setStats(s);
+      .then(([topicList, statData]) => {
+        setTopics(topicList);
+        setStats(statData);
       })
       .catch((err) => {
         setError(err instanceof ApiError ? err.message : t("home.loadFail"));
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [t]);
+
+  const loadData = () => {
+    setLoading(true);
+    setError(null);
+    fetchData();
+  };
 
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    fetchData();
+    // Fetch once on mount; language changes shouldn't refetch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleCreateTopic = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!topicName.trim()) return;
     setCreating(true);
-    setError(null);
+    setModalError(null);
     try {
       const topic = await api.post<Topic>("/topics", { title: topicName.trim() });
-      setTopicName("");
-      setShowModal(false);
-      window.location.href = `/dashboard/roadmap?topic=${topic.id}`;
+      // Go straight to the roadmap and let it build automatically.
+      router.push(`/dashboard/roadmap?topic=${topic.id}&generate=1`);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : t("home.createFail"));
+      setModalError(err instanceof ApiError ? err.message : t("home.createFail"));
       setCreating(false);
     }
+  };
+
+  const openModal = (prefill = "") => {
+    setTopicName(prefill);
+    setModalError(null);
+    setShowModal(true);
   };
 
   const sorted = [...topics].sort((a, b) => b.progress_percentage - a.progress_percentage);
@@ -84,25 +101,29 @@ export default function DashboardPage() {
   return (
     <div className="max-w-4xl mx-auto py-6 sm:py-8 space-y-8 animate-in fade-in duration-300">
       {error && (
-        <div className="text-xs bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-xl px-4 py-3">
-          {error}
+        <div role="alert" className="flex items-center gap-3 text-sm bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 rounded-xl px-4 py-3">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span className="flex-1">{error}</span>
+          <button onClick={loadData} className="inline-flex items-center gap-1.5 font-semibold hover:underline shrink-0">
+            <RotateCw className="w-3.5 h-3.5" /> {t("home.retry")}
+          </button>
         </div>
       )}
 
       {/* Welcome Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border-b border-slate-100 dark:border-[#334155] pb-8">
-        <div className="space-y-1.5">
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 tracking-tight font-sans">
-            {t("home.hello", { name })}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 border-b border-slate-100 dark:border-[#334155] pb-6 sm:pb-8">
+        <div className="space-y-1.5 min-w-0">
+          <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 tracking-tight font-sans break-words">
+            {topics.length > 0 ? t("home.hello", { name }) : t("home.helloNew", { name })}
           </h2>
           <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-sans">
-            {t("home.subtitle")}
+            {topics.length > 0 ? t("home.subtitle") : t("home.subtitleNew")}
           </p>
         </div>
 
         <div className="shrink-0">
           <button
-            onClick={() => setShowModal(true)}
+            onClick={() => openModal()}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#4F8EF7] hover:bg-[#3B76E6] text-white font-semibold text-sm rounded-xl shadow-sm transition-colors duration-150 group cursor-pointer"
           >
             <Plus className="w-5 h-5 transition-transform group-hover:rotate-90 duration-300" />
@@ -111,8 +132,9 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Stats Grid — hidden for brand-new learners (all zeros is just noise) */}
+      {topics.length > 0 && (
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
@@ -128,6 +150,7 @@ export default function DashboardPage() {
           );
         })}
       </div>
+      )}
 
       {topics.length > 0 ? (
         <div className="space-y-8 animate-in fade-in duration-300">
@@ -208,10 +231,7 @@ export default function DashboardPage() {
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">{rec.reason}</p>
                   </div>
                   <button
-                    onClick={() => {
-                      setTopicName(rec.name);
-                      setShowModal(true);
-                    }}
+                    onClick={() => openModal(rec.name)}
                     className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4F8EF7] hover:text-[#3B76E6] transition-colors mt-2 text-left"
                   >
                     <span>{t("home.createLearningMap")}</span>
@@ -234,54 +254,53 @@ export default function DashboardPage() {
               {t("home.emptyDesc")}
             </p>
           </div>
-          <button
-            onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-50 dark:bg-[#172033] hover:bg-slate-100 dark:hover:bg-[#334155] text-xs font-bold text-[#4F8EF7] rounded-xl transition-all duration-300 group border border-slate-100 dark:border-[#334155]"
+          <Link
+            href="/dashboard/topik"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-[#4F8EF7] hover:bg-[#3B76E6] text-sm font-semibold text-white rounded-xl transition-colors group"
           >
             <span>{t("home.startLearning")}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-200" />
-          </button>
+          </Link>
         </div>
       )}
 
-      {/* Modal Dialog for Topic Creation */}
-      {showModal && (
-        <>
-          <div className="fixed inset-0 bg-slate-950/40 dark:bg-black/60 backdrop-blur-xs z-50 animate-in fade-in duration-300" onClick={() => setShowModal(false)} />
-          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-6 w-[90%] max-w-md z-50 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-[#334155]">
-              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#4F8EF7]" />
-                {t("home.newTopicTitle")}
-              </h3>
-              <button onClick={() => setShowModal(false)} className="p-1 rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-50 dark:hover:bg-[#334155] hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleCreateTopic} className="mt-4 space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t("home.whatLearn")}</label>
-                <input
-                  type="text"
-                  required
-                  value={topicName}
-                  onChange={(e) => setTopicName(e.target.value)}
-                  placeholder={t("home.topicPlaceholder")}
-                  className="w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={creating}
-                className="w-full mt-2 py-3 bg-[#4F8EF7] hover:bg-[#3B76E6] text-white font-semibold text-sm rounded-xl shadow-sm transition-colors duration-150 flex items-center justify-center gap-2"
-              >
-                {creating && <Loader2 className="w-4 h-4 animate-spin" />}
-                {t("home.createRoadmapAi")}
-              </button>
-            </form>
+      {/* Topic creation dialog */}
+      <Dialog
+        open={showModal}
+        onClose={() => setShowModal(false)}
+        busy={creating}
+        title={t("home.newTopicTitle")}
+        icon={<Sparkles className="w-5 h-5 text-[#4F8EF7]" />}
+        closeLabel={t("common.close")}
+      >
+        <form onSubmit={handleCreateTopic} className="space-y-4">
+          <div className="space-y-1.5">
+            <label htmlFor="new-topic" className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+              {t("home.whatLearn")}
+            </label>
+            <input
+              id="new-topic"
+              type="text"
+              required
+              maxLength={120}
+              value={topicName}
+              onChange={(e) => setTopicName(e.target.value)}
+              placeholder={t("home.topicPlaceholder")}
+              aria-invalid={modalError ? true : undefined}
+              className="w-full px-4 py-3 text-base sm:text-sm bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-[#334155] focus:border-[#4F8EF7] focus:ring-4 focus:ring-[#4F8EF7]/15 rounded-xl outline-none transition-colors text-slate-900 dark:text-slate-200"
+            />
+            {modalError && <p role="alert" className="text-xs text-rose-600 dark:text-rose-400">{modalError}</p>}
           </div>
-        </>
-      )}
+          <button
+            type="submit"
+            disabled={creating || !topicName.trim()}
+            className="w-full py-3 bg-[#4F8EF7] hover:bg-[#3B76E6] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm rounded-xl shadow-sm transition-colors duration-150 flex items-center justify-center gap-2"
+          >
+            {creating && <Loader2 className="w-4 h-4 animate-spin" />}
+            {creating ? t("home.creating") : t("home.createRoadmapAi")}
+          </button>
+        </form>
+      </Dialog>
     </div>
   );
 }

@@ -120,16 +120,17 @@ function ProfileForm({ user }: { user: User }) {
         </div>
       )}
       {error && (
-        <div className="text-xs bg-rose-50 border border-rose-200 text-rose-600 rounded-xl px-4 py-3">
+        <div role="alert" className="text-sm bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 rounded-xl px-4 py-3">
           {error}
         </div>
       )}
       <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+          <label htmlFor="profile-name" className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {t("profile.fullName")}
           </label>
           <input
+            id="profile-name"
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
@@ -138,10 +139,11 @@ function ProfileForm({ user }: { user: User }) {
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+          <label htmlFor="profile-goal" className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {t("profile.learningGoal")}
           </label>
           <input
+            id="profile-goal"
             type="text"
             value={learningGoal}
             onChange={(e) => setLearningGoal(e.target.value)}

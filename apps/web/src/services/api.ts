@@ -6,7 +6,7 @@ export class ApiError extends Error {
   detail: unknown;
 
   constructor(status: number, detail: unknown) {
-    super(typeof detail === "string" ? detail : "Terjadi kesalahan pada server.");
+    super(typeof detail === "string" ? detail : "Something went wrong. Please try again.");
     this.name = "ApiError";
     this.status = status;
     this.detail = detail;
@@ -26,12 +26,22 @@ export function setToken(token: string | null): void {
 
 function detailMessage(detail: unknown): string {
   if (typeof detail === "string") return detail;
+  // FastAPI validation errors arrive as a list of { loc, msg }.
+  if (Array.isArray(detail) && detail.length > 0) {
+    const first = detail[0] as { msg?: unknown; loc?: unknown };
+    if (typeof first?.msg === "string") {
+      const msg = first.msg.replace(/^Value error,\s*/i, "");
+      const field = Array.isArray(first.loc) ? first.loc[first.loc.length - 1] : null;
+      if (field === "email" && /email/i.test(msg)) return "Please enter a valid email address.";
+      return msg.charAt(0).toUpperCase() + msg.slice(1);
+    }
+  }
   if (detail && typeof detail === "object") {
     const d = detail as { message?: unknown; msg?: unknown };
     if (typeof d.message === "string") return d.message;
     if (typeof d.msg === "string") return d.msg;
   }
-  return "Terjadi kesalahan pada server.";
+  return "Something went wrong. Please try again.";
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -45,7 +55,9 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
 
-  if (res.status === 401) {
+  // A 401 only means "session expired" when we actually sent a token.
+  // Otherwise (e.g. wrong password on /auth/login) fall through to the server's message.
+  if (res.status === 401 && token) {
     setToken(null);
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("buddio:unauthorized"));

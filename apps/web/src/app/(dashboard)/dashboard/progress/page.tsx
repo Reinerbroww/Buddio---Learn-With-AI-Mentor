@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useCallback, useEffect, useState } from "react";
 import { Clock, Target, Flame, Zap, Loader2, BookOpen, MessageSquare, Map, FileQuestion } from "lucide-react";
 import api, { ApiError } from "@/services/api";
@@ -114,7 +115,11 @@ export default function ProgressPage() {
           <h3 className="text-xs font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{t("progress.perTopic")}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {items.map((item) => (
-              <div key={item.topic_id} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <Link
+                key={item.topic_id}
+                href={`/dashboard/roadmap?topic=${item.topic_id}`}
+                className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] hover:border-[#4F8EF7]/40 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4F8EF7]/20"
+              >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-4">
                     <h5 className="font-bold text-slate-900 dark:text-slate-100 text-sm leading-snug">{item.topic_title}</h5>
@@ -136,7 +141,7 @@ export default function ProgressPage() {
                     </span>
                   )}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -147,10 +152,13 @@ export default function ProgressPage() {
           </div>
           <div className="space-y-2 max-w-sm">
             <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{t("progress.emptyTitle")}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
               {t("progress.emptyDesc")}
             </p>
           </div>
+          <Link href="/dashboard/topik" className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4F8EF7] hover:bg-[#3B76E6] text-white text-sm font-semibold rounded-xl transition-colors">
+            {t("dashboard.topic")}
+          </Link>
         </div>
       )}
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Sparkles,
   BookOpen,
@@ -22,6 +23,7 @@ import {
 import api, { ApiError } from "@/services/api";
 import type { Quiz, QuizAttemptResult, Topic } from "@/lib/types";
 import { useLanguage } from "@/context/LanguageContext";
+import { ConfirmDialog } from "@/components/ui/Dialog";
 
 type View = "list" | "taking" | "result";
 
@@ -49,6 +51,8 @@ export default function AssessmentPage() {
   const [quotaMessage, setQuotaMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [confirmLeave, setConfirmLeave] = useState(false);
+  const [flaggedQuestion, setFlaggedQuestion] = useState<number | null>(null);
 
   const loadQuizzes = useCallback((topicId: number) => {
     setLoadingQuizzes(true);
@@ -100,6 +104,10 @@ export default function AssessmentPage() {
     return () => { cancelled = true; };
   }, [selectedTopicId]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [view]);
+
   const activeQuestions = activeQuiz?.questions ?? [];
   const answeredCount = activeQuestions.filter((q) => answers[q.id] !== undefined).length;
   const allAnswered = activeQuestions.length > 0 && answeredCount === activeQuestions.length;
@@ -116,6 +124,7 @@ export default function AssessmentPage() {
 
   const handleSelect = useCallback((questionId: number, optionIndex: number) => {
     setAnswers((prev) => ({ ...prev, [questionId]: optionIndex }));
+    setFlaggedQuestion((f) => (f === questionId ? null : f));
   }, []);
 
   const handleGenerate = async () => {
@@ -140,7 +149,15 @@ export default function AssessmentPage() {
   };
 
   const handleSubmit = async () => {
-    if (!activeQuiz || submitting || !allAnswered) return;
+    if (!activeQuiz || submitting) return;
+    if (!allAnswered) {
+      const firstMissing = activeQuiz.questions.find((q) => answers[q.id] === undefined);
+      if (firstMissing) {
+        setFlaggedQuestion(firstMissing.id);
+        document.getElementById(`quiz-q-${firstMissing.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
     setSubmitting(true);
     setError(null);
     try {
@@ -168,8 +185,16 @@ export default function AssessmentPage() {
     setResult(null);
     setAnswers({});
     setError(null);
+    setConfirmLeave(false);
+    setFlaggedQuestion(null);
     if (selectedTopicId != null) loadQuizzes(selectedTopicId);
   }, [selectedTopicId, loadQuizzes]);
+
+  // Leaving mid-quiz throws answers away, so ask first.
+  const requestBackToList = () => {
+    if (view === "taking" && answeredCount > 0) setConfirmLeave(true);
+    else handleBackToList();
+  };
 
   if (loadingTopics) {
     return (
@@ -180,9 +205,10 @@ export default function AssessmentPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-6 sm:py-8 space-y-8 animate-in fade-in duration-300">
+    <div className="max-w-4xl mx-auto py-4 sm:py-8 space-y-6 sm:space-y-8">
       {error && view !== "result" && (
-        <div className="text-xs bg-rose-50 border border-rose-200 text-rose-600 rounded-xl px-4 py-3">
+        <div role="alert" className="flex items-start gap-2 text-sm bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 rounded-xl px-4 py-3">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           {error}
         </div>
       )}
@@ -191,7 +217,7 @@ export default function AssessmentPage() {
         <div className="space-y-8 animate-in fade-in duration-300">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border-b border-slate-100 dark:border-[#334155] pb-8">
             <div className="space-y-1.5">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-sans">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-sans">
                 {t("assessment.listTitle")}
               </h2>
               <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-sans">
@@ -234,20 +260,24 @@ export default function AssessmentPage() {
               </div>
               <div className="space-y-1.5 max-w-sm">
                 <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{t("assessment.noTopicsTitle")}</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                   {t("assessment.noTopicsDesc")}
                 </p>
               </div>
+              <Link href="/dashboard/topik" className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4F8EF7] hover:bg-[#3B76E6] text-white text-sm font-semibold rounded-xl transition-colors">
+                {t("assessment.createTopic")}
+              </Link>
             </div>
           ) : (
             <>
               <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 sm:p-5 space-y-2.5">
-                <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <label htmlFor="quiz-topic" className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-[#4F8EF7]" />
                   {t("assessment.pickTopic")}
                 </label>
                 <div className="relative">
                   <select
+                    id="quiz-topic"
                     value={selectedTopicId ?? ""}
                     onChange={(e) => setSelectedTopicId(Number(e.target.value))}
                     className="w-full px-4 py-3 pr-10 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-100 appearance-none"
@@ -326,8 +356,8 @@ export default function AssessmentPage() {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-slate-100 dark:border-[#334155] pb-6">
             <div className="space-y-2">
               <button
-                onClick={handleBackToList}
-                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer"
+                onClick={requestBackToList}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 {t("assessment.backToList")}
@@ -359,22 +389,29 @@ export default function AssessmentPage() {
 
           <div className="space-y-6">
             {activeQuiz.questions.map((q, idx) => (
-              <div key={q.id} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-6">
+              <fieldset
+                key={q.id}
+                id={`quiz-q-${q.id}`}
+                aria-labelledby={`quiz-q-${q.id}-label`}
+                className={`scroll-mt-24 bg-[#FCFAF4] dark:bg-[#172033] border rounded-2xl p-4 sm:p-6 transition-colors ${
+                  flaggedQuestion === q.id ? "border-amber-400 ring-4 ring-amber-400/20" : "border-slate-100 dark:border-[#334155]"
+                }`}
+              >
                 <div className="flex items-start gap-3">
                   <span className="shrink-0 w-7 h-7 rounded-lg bg-[#4F8EF7] text-white text-xs font-bold flex items-center justify-center">
                     {idx + 1}
                   </span>
-                  <p className="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base leading-relaxed pt-0.5">
+                  <p id={`quiz-q-${q.id}-label`} className="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base leading-relaxed pt-0.5">
                     {q.question}
                   </p>
                 </div>
-                <div className="mt-4 space-y-2 pl-10">
+                <div className="mt-4 space-y-2 sm:pl-10">
                   {(q.options ?? []).map((opt, optIdx) => {
                     const selected = answers[q.id] === optIdx;
                     return (
                       <label
                         key={optIdx}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-all duration-200 ${
+                        className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#4F8EF7]/25 ${
                           selected
                             ? "border-[#4F8EF7] bg-[#4F8EF7]/8 shadow-sm"
                             : "border-slate-100 dark:border-[#334155] bg-[#FCFAF4] dark:bg-[#0f172a] hover:border-slate-300 dark:hover:border-[#334155] hover:bg-slate-50 dark:hover:bg-[#334155]"
@@ -399,11 +436,11 @@ export default function AssessmentPage() {
                     );
                   })}
                 </div>
-              </div>
+              </fieldset>
             ))}
           </div>
 
-          <div className="sticky bottom-4 bg-[#FCFAF4]/90 dark:bg-[#172033]/90 backdrop-blur-sm border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-3 shadow-xs">
+          <div className="sticky bottom-20 sm:bottom-4 z-10 bg-[#FCFAF4]/95 dark:bg-[#172033]/90 backdrop-blur-sm border border-slate-100 dark:border-[#334155] rounded-2xl p-3 sm:p-4 flex items-center gap-3 shadow-sm">
             <div className="flex-1 text-xs text-slate-500 dark:text-slate-400">
               {allAnswered ? (
                 <span className="font-semibold text-emerald-600 inline-flex items-center gap-1.5">
@@ -411,19 +448,22 @@ export default function AssessmentPage() {
                   {t("assessment.allAnswered")}
                 </span>
               ) : (
-                <span>
-                  {t("assessment.unansweredLeft", { count: activeQuiz.questions.length - answeredCount })}
+                <span className={flaggedQuestion != null ? "text-amber-700 dark:text-amber-300 font-medium" : ""}>
+                  {flaggedQuestion != null
+                    ? t("assessment.needAnswers")
+                    : t("assessment.unansweredLeft", { count: activeQuiz.questions.length - answeredCount })}
                 </span>
               )}
             </div>
             <button
               onClick={handleSubmit}
-              disabled={!allAnswered || submitting}
-              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-white font-semibold text-sm rounded-xl transition-all duration-300 ${
-                allAnswered && !submitting
-                  ? "bg-[#4F8EF7] shadow-md cursor-pointer"
-                  : "bg-slate-200 cursor-not-allowed"
-              }`}
+              disabled={submitting}
+              aria-disabled={!allAnswered}
+              className={`shrink-0 inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 font-semibold text-sm rounded-xl transition-colors ${
+                allAnswered
+                  ? "bg-[#4F8EF7] hover:bg-[#3B76E6] text-white"
+                  : "bg-slate-200 dark:bg-[#334155] text-slate-600 dark:text-slate-300"
+              } disabled:opacity-60`}
             >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {t("assessment.submitAnswers")}
@@ -476,7 +516,7 @@ export default function AssessmentPage() {
                 {t("assessment.retake")}
               </button>
               <button
-                onClick={handleBackToList}
+                onClick={requestBackToList}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FCFAF4] dark:bg-[#0f172a] border border-slate-200 dark:border-[#334155] text-slate-700 dark:text-slate-200 font-semibold text-sm rounded-xl hover:bg-slate-50 dark:hover:bg-[#334155] hover:border-slate-300 transition-all duration-300 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -559,6 +599,16 @@ export default function AssessmentPage() {
           </div>
         </>
       )}
+      <ConfirmDialog
+        open={confirmLeave}
+        title={t("assessment.leaveTitle")}
+        description={t("assessment.leaveDesc")}
+        confirmLabel={t("assessment.leaveBtn")}
+        cancelLabel={t("assessment.stay")}
+        tone="danger"
+        onConfirm={handleBackToList}
+        onCancel={() => setConfirmLeave(false)}
+      />
     </div>
   );
 }

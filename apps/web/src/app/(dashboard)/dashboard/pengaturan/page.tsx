@@ -15,9 +15,7 @@ export default function PengaturanPage() {
 
   const [settingsLoading, setSettingsLoading] = useState(true);
   const [settingsInitial, setSettingsInitial] = useState<Settings | null>(null);
-  const [theme, setTheme] = useState("light");
   const [notification, setNotification] = useState(true);
-  const [language, setLanguage] = useState("id");
   const [dailyGoal, setDailyGoal] = useState(20);
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [settingsError, setSettingsError] = useState<string | null>(null);
@@ -35,9 +33,7 @@ export default function PengaturanPage() {
       .get<Settings>("/settings/me")
       .then((s) => {
         setSettingsInitial(s);
-        setTheme(s.theme);
         setNotification(s.notification);
-        setLanguage(s.language);
         setDailyGoal(s.daily_goal);
       })
       .catch((err) => {
@@ -57,16 +53,14 @@ export default function PengaturanPage() {
     setSettingsError(null);
     setSettingsSuccess(null);
     const changes: Partial<Settings> = {};
-    if (theme !== settingsInitial.theme) changes.theme = theme;
+    if (currentTheme !== settingsInitial.theme) changes.theme = currentTheme;
     if (notification !== settingsInitial.notification) changes.notification = notification;
-    if (language !== settingsInitial.language) changes.language = language;
+    if (contextLang !== settingsInitial.language) changes.language = contextLang;
     if (dailyGoal !== settingsInitial.daily_goal) changes.daily_goal = dailyGoal;
     try {
       const updated = await api.put<Settings>("/settings/me", changes);
       setSettingsInitial(updated);
-      setTheme(updated.theme);
       setNotification(updated.notification);
-      setLanguage(updated.language);
       setDailyGoal(updated.daily_goal);
       setSettingsSuccess(t("settings.saved"));
     } catch (err) {
@@ -106,17 +100,15 @@ export default function PengaturanPage() {
   };
 
   const handleThemeChange = (newTheme: string) => {
-    setTheme(newTheme);
     setCurrentTheme(newTheme as "light" | "dark");
   };
 
   const handleLanguageChange = (newLang: string) => {
-    setLanguage(newLang);
     setContextLang(newLang as "id" | "en");
   };
 
   const inputClass =
-    "w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200";
+    "w-full px-4 py-3 text-base sm:text-sm bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200";
   const labelClass =
     "text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider";
 
@@ -129,9 +121,9 @@ export default function PengaturanPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-6 sm:py-8 space-y-8 animate-in fade-in duration-300">
-      <div className="space-y-1.5 border-b border-slate-100 dark:border-[#334155] pb-8">
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-sans">
+    <div className="max-w-4xl mx-auto py-4 sm:py-8 space-y-6 sm:space-y-8">
+      <div className="space-y-1.5 border-b border-slate-100 dark:border-[#334155] pb-6 sm:pb-8">
+        <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-sans">
           {t("settings.title")}
         </h2>
         <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-sans">
@@ -139,7 +131,7 @@ export default function PengaturanPage() {
         </p>
       </div>
 
-      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
+      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-6 space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#4F8EF7]/10 flex items-center justify-center shrink-0">
             <SettingsIcon className="w-5 h-5 text-[#4F8EF7]" />
@@ -151,13 +143,13 @@ export default function PengaturanPage() {
         </div>
 
         {settingsError && (
-          <div className="flex items-center gap-2 text-xs bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-xl px-4 py-3">
+          <div role="alert" className="flex items-center gap-2 text-sm bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-xl px-4 py-3">
             <AlertCircle className="w-4 h-4 shrink-0" />
             {settingsError}
           </div>
         )}
         {settingsSuccess && (
-          <div className="flex items-center gap-2 text-xs bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 rounded-xl px-4 py-3">
+          <div role="status" className="flex items-center gap-2 text-sm bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 rounded-xl px-4 py-3">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             {settingsSuccess}
           </div>
@@ -166,16 +158,16 @@ export default function PengaturanPage() {
         <form onSubmit={handleSaveSettings} className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className={labelClass}>{t("settings.theme")}</label>
-              <select value={theme} onChange={(e) => handleThemeChange(e.target.value)} className={inputClass}>
+              <label htmlFor="set-theme" className={labelClass}>{t("settings.theme")}</label>
+              <select id="set-theme" value={currentTheme} onChange={(e) => handleThemeChange(e.target.value)} className={inputClass}>
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>
               </select>
             </div>
             <div className="space-y-1.5">
-              <label className={labelClass}>{t("settings.language")}</label>
-              <select value={language} onChange={(e) => handleLanguageChange(e.target.value)} className={inputClass}>
-                <option value="id">Indonesia</option>
+              <label htmlFor="set-lang" className={labelClass}>{t("settings.language")}</label>
+              <select id="set-lang" value={contextLang} onChange={(e) => handleLanguageChange(e.target.value)} className={inputClass}>
+                <option value="id">Bahasa Indonesia</option>
                 <option value="en">English</option>
               </select>
             </div>
@@ -191,15 +183,19 @@ export default function PengaturanPage() {
                 onChange={(e) => setNotification(e.target.checked)}
                 className="sr-only peer"
               />
-              <span className="relative inline-flex w-11 h-6 bg-slate-200 rounded-full transition-colors duration-200 peer-checked:bg-[#4F8EF7] after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:shadow-sm after:transition-transform after:duration-200 peer-checked:after:translate-x-5" />
+              <span aria-hidden="true" className="relative inline-flex w-11 h-6 shrink-0 bg-slate-200 dark:bg-[#334155] rounded-full peer-focus-visible:ring-4 peer-focus-visible:ring-[#4F8EF7]/25 transition-colors duration-200 peer-checked:bg-[#4F8EF7] after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:shadow-sm after:transition-transform after:duration-200 peer-checked:after:translate-x-5" />
             </label>
           </div>
 
           <div className="space-y-1.5">
-            <label className={labelClass}>{t("settings.dailyGoal")}</label>
+            <label htmlFor="set-goal" className={labelClass}>{t("settings.dailyGoal")}</label>
             <input
+              id="set-goal"
               type="number"
-              min={0}
+              inputMode="numeric"
+              min={5}
+              max={600}
+              step={5}
               value={dailyGoal}
               onChange={(e) => setDailyGoal(e.target.value === "" ? 0 : Number(e.target.value))}
               className={inputClass}
@@ -217,7 +213,7 @@ export default function PengaturanPage() {
         </form>
       </section>
 
-      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
+      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-6 space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#4F8EF7]/10 flex items-center justify-center shrink-0">
             <UserIcon className="w-5 h-5 text-[#4F8EF7]" />
@@ -231,7 +227,7 @@ export default function PengaturanPage() {
         <ProfileForm key={user.id} user={user} />
       </section>
 
-      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 space-y-6 shadow-xs">
+      <section className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-6 space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#F97316]/10 flex items-center justify-center shrink-0">
             <Lock className="w-5 h-5 text-[#F97316]" />
@@ -243,13 +239,13 @@ export default function PengaturanPage() {
         </div>
 
         {passwordError && (
-          <div className="flex items-center gap-2 text-xs bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-xl px-4 py-3">
+          <div role="alert" className="flex items-center gap-2 text-sm bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-xl px-4 py-3">
             <AlertCircle className="w-4 h-4 shrink-0" />
             {passwordError}
           </div>
         )}
         {passwordSuccess && (
-          <div className="flex items-center gap-2 text-xs bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 rounded-xl px-4 py-3">
+          <div role="status" className="flex items-center gap-2 text-sm bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 rounded-xl px-4 py-3">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             {passwordSuccess}
           </div>
@@ -257,8 +253,10 @@ export default function PengaturanPage() {
 
         <form onSubmit={handleChangePassword} className="space-y-5">
           <div className="space-y-1.5">
-            <label className={labelClass}>{t("settings.oldPassword")}</label>
+            <label htmlFor="set-old-pw" className={labelClass}>{t("settings.oldPassword")}</label>
             <input
+              id="set-old-pw"
+              autoComplete="current-password"
               type="password"
               required
               value={oldPassword}
@@ -268,8 +266,11 @@ export default function PengaturanPage() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className={labelClass}>{t("settings.newPassword")}</label>
+            <label htmlFor="set-new-pw" className={labelClass}>{t("settings.newPassword")}</label>
             <input
+              id="set-new-pw"
+              autoComplete="new-password"
+              minLength={8}
               type="password"
               required
               value={newPassword}
@@ -279,8 +280,10 @@ export default function PengaturanPage() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className={labelClass}>{t("settings.confirmPassword")}</label>
+            <label htmlFor="set-confirm-pw" className={labelClass}>{t("settings.confirmPassword")}</label>
             <input
+              id="set-confirm-pw"
+              autoComplete="new-password"
               type="password"
               required
               value={confirmPassword}
@@ -314,7 +317,7 @@ function ProfileForm({ user }: { user: User }) {
   const [success, setSuccess] = useState<string | null>(null);
 
   const inputClass =
-    "w-full px-4 py-3 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200";
+    "w-full px-4 py-3 text-base sm:text-sm bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-200";
   const labelClass =
     "text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider";
 
@@ -340,21 +343,23 @@ function ProfileForm({ user }: { user: User }) {
   return (
     <>
       {error && (
-        <div className="flex items-center gap-2 text-xs bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-xl px-4 py-3">
+        <div role="alert" className="flex items-center gap-2 text-sm bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-xl px-4 py-3">
           <AlertCircle className="w-4 h-4 shrink-0" />
           {error}
         </div>
       )}
       {success && (
-        <div className="flex items-center gap-2 text-xs bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 rounded-xl px-4 py-3">
+        <div role="status" className="flex items-center gap-2 text-sm bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 rounded-xl px-4 py-3">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           {success}
         </div>
       )}
       <form onSubmit={handleSaveProfile} className="space-y-5">
         <div className="space-y-1.5">
-          <label className={labelClass}>{t("settings.fullName")}</label>
+          <label htmlFor="set-name" className={labelClass}>{t("settings.fullName")}</label>
           <input
+            id="set-name"
+            autoComplete="name"
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
@@ -363,8 +368,9 @@ function ProfileForm({ user }: { user: User }) {
           />
         </div>
         <div className="space-y-1.5">
-          <label className={labelClass}>{t("settings.learningGoal")}</label>
+          <label htmlFor="set-goal-text" className={labelClass}>{t("settings.learningGoal")}</label>
           <input
+            id="set-goal-text"
             type="text"
             value={learningGoal}
             onChange={(e) => setLearningGoal(e.target.value)}
