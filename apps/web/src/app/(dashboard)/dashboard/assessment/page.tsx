@@ -330,11 +330,6 @@ export default function AssessmentPage() {
                                 <FileQuestion className="w-3 h-3" />
                                 {t("assessment.questions", { count: quiz.questions.length })}
                               </span>
-                              {quiz.mode === "mock" && (
-                                <span className="inline-flex items-center px-2.5 py-0.5 text-[9px] font-bold text-amber-600 bg-amber-50 border border-amber-200 rounded-full">
-                                  {t("assessment.demoMode")}
-                                </span>
-                              )}
                             </div>
                           </div>
                           <span className="w-9 h-9 rounded-xl bg-[#4F8EF7]/10 text-[#4F8EF7] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#4F8EF7] group-hover:text-white">
@@ -366,11 +361,6 @@ export default function AssessmentPage() {
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
                   {activeQuiz.title}
                 </h2>
-                {activeQuiz.mode === "mock" && (
-                  <span className="inline-flex items-center px-2.5 py-0.5 text-[9px] font-bold text-amber-600 bg-amber-50 border border-amber-200 rounded-full">
-                    {t("assessment.demoMode")}
-                  </span>
-                )}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">{t("assessment.takingDesc")}</p>
             </div>
@@ -484,11 +474,6 @@ export default function AssessmentPage() {
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
                     {t("assessment.score", { score: result.score, total: result.total, percent })}
                   </h2>
-                  {activeQuiz.mode === "mock" && (
-                    <span className="inline-flex items-center px-2.5 py-0.5 text-[9px] font-bold text-amber-600 bg-amber-50 border border-amber-200 rounded-full">
-                      {t("assessment.demoMode")}
-                    </span>
-                  )}
                 </div>
                 {result.feedback && (
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-md mx-auto">{result.feedback}</p>

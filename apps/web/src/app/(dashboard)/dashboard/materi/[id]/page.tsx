@@ -352,7 +352,7 @@ function MateriPageContent() {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-sm">{t("materi.coreTitle")}</h3>
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500">{lesson.source ?? "AI Buddio"}</p>
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500">{(lesson.source ?? "AI Buddio").replace(/\s*\((mock|gemini|cached)\)\s*$/i, "")}</p>
                 </div>
               </div>
               <button

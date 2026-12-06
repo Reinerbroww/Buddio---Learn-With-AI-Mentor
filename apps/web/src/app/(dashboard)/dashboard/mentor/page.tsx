@@ -34,7 +34,6 @@ function MentorPageContent() {
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
   const [input, setInput] = useState("");
   const [remaining, setRemaining] = useState<number | null>(null);
-  const [lastMode, setLastMode] = useState<string | null>(null);
   const [loadingTopics, setLoadingTopics] = useState(true);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [sending, setSending] = useState(false);
@@ -130,7 +129,6 @@ function MentorPageContent() {
       };
       setMessages((m) => [...m, assistantMsg]);
       setRemaining(res.remaining);
-      setLastMode(res.mode);
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.status === 429 ? err.message || t("mentor.quotaExhausted") : err.message);
@@ -257,11 +255,6 @@ function MentorPageContent() {
           {remaining !== null && (
             <span className="text-xs text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-[#172033] border border-slate-200 dark:border-[#334155] rounded-full px-3 py-1.5 whitespace-nowrap">
               {t("mentor.quotaLeftShort", { n: remaining })}
-            </span>
-          )}
-          {lastMode === "mock" && (
-            <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 rounded-full px-3 py-1.5">
-              {t("mentor.demoMode")}
             </span>
           )}
         </div>

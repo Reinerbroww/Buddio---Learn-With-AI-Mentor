@@ -75,12 +75,6 @@ export default function DashboardPage() {
   const active = sorted[0];
   const others = sorted.slice(1);
 
-  const aiRecommendations = [
-    { name: "Algorithms & Programming", reason: "Great for strengthening your mathematical logic foundation.", tag: "Basic Logic" },
-    { name: "SNBT Prep: Cognitive Test", reason: "Designed specifically for university admission goals.", tag: "University Exam" },
-    { name: "Intro to Data Science", reason: "An ideal next step after data topics.", tag: "Advanced" },
-  ];
-
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
@@ -215,32 +209,6 @@ export default function DashboardPage() {
               </div>
             </div>
           )}
-
-          {/* AI Recommendations */}
-          <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-[#334155]">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#4F8EF7]" />
-              <h3 className="text-xs font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{t("home.aiRecommendations")}</h3>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {aiRecommendations.map((rec) => (
-                <div key={rec.name} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl p-5 hover:border-[#4F8EF7]/30 transition-colors duration-150 flex flex-col justify-between gap-4 group">
-                  <div className="space-y-2">
-                    <span className="inline-block px-2.5 py-0.5 text-[9px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#1e293b] rounded-full">{rec.tag}</span>
-                    <h5 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{rec.name}</h5>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">{rec.reason}</p>
-                  </div>
-                  <button
-                    onClick={() => openModal(rec.name)}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4F8EF7] hover:text-[#3B76E6] transition-colors mt-2 text-left"
-                  >
-                    <span>{t("home.createLearningMap")}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 duration-200" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       ) : (
         /* Empty State */

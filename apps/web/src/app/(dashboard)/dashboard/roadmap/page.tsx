@@ -370,11 +370,6 @@ function RoadmapPageContent() {
           {/* ── Roadmap summary ─────────────────────── */}
           <section className={`${card} p-5 sm:p-8 space-y-5`}>
             <div className="flex flex-wrap items-center gap-2">
-              {roadmap.mode === "mock" && (
-                <span className="inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-100 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20 rounded-full">
-                  {t("roadmap.demoMode")}
-                </span>
-              )}
               {difficulty && (
                 <span className={`inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold rounded-full border ${difficulty.className}`}>
                   {difficulty.label}
