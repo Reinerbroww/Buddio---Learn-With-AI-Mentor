@@ -200,7 +200,7 @@ function MentorPageContent() {
             {error}
           </div>
         )}
-        <div className="flex flex-col items-center justify-center text-center py-20 px-4 space-y-6 animate-in fade-in duration-300 bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl">
+        <div className="flex flex-col items-center justify-center text-center py-20 px-4 space-y-6 animate-in fade-in duration-300 bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl">
           <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155]">
             <GraduationCap className="w-8 h-8 text-[#4F8EF7]" />
           </div>
@@ -279,7 +279,7 @@ function MentorPageContent() {
       )}
 
       {/* Chat window */}
-      <div className="flex-1 min-h-0 flex flex-col bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl overflow-hidden">
         <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4" aria-live="polite">
           {loadingHistory ? (
             <div className="flex items-center justify-center h-full">

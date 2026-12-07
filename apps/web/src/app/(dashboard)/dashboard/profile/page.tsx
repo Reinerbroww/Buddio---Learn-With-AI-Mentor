@@ -41,7 +41,7 @@ export default function ProfilePage() {
         </p>
       </div>
 
-      <div className="bg-[#FCFAF4] border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-xs">
+      <div className="bg-white border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#4F8EF7] flex items-center justify-center text-white text-2xl sm:text-3xl font-extrabold shrink-0 shadow-md">
             {initials}
@@ -71,7 +71,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <div className="bg-[#FCFAF4] border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-xs">
+      <div className="bg-white border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-xs">
         <div className="flex items-center gap-2 pb-5 border-b border-slate-100">
           <UserRound className="w-4 h-4 text-[#4F8EF7]" />
           <h3 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">
@@ -135,7 +135,7 @@ function ProfileForm({ user }: { user: User }) {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder={t("profile.fullNamePlaceholder")}
-            className="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-100 focus:border-[#4F8EF7] focus:bg-[#FCFAF4] rounded-xl outline-none transition-all"
+            className="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-100 focus:border-[#4F8EF7] focus:bg-white rounded-xl outline-none transition-all"
           />
         </div>
         <div className="space-y-1.5">
@@ -148,7 +148,7 @@ function ProfileForm({ user }: { user: User }) {
             value={learningGoal}
             onChange={(e) => setLearningGoal(e.target.value)}
             placeholder={t("profile.learningGoalPlaceholder")}
-            className="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-100 focus:border-[#4F8EF7] focus:bg-[#FCFAF4] rounded-xl outline-none transition-all"
+            className="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-100 focus:border-[#4F8EF7] focus:bg-white rounded-xl outline-none transition-all"
           />
         </div>
         <button

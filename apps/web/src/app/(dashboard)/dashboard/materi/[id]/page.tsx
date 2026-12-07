@@ -77,7 +77,7 @@ function NotesPanel({ lessonId, onClose }: { lessonId: number; onClose: () => vo
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-[#334155] bg-[#FCFAF4] dark:bg-[#172033] shrink-0">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-[#334155] bg-white dark:bg-[#172033] shrink-0">
         <div className="flex items-center gap-2">
           <StickyNote className="w-4 h-4 text-[#4F8EF7]" />
           <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{t("materi.notesTitle")}</h3>
@@ -104,7 +104,7 @@ function NotesPanel({ lessonId, onClose }: { lessonId: number; onClose: () => vo
           value={notes}
           onChange={(e) => handleChange(e.target.value)}
           placeholder={t("materi.notesPlaceholder")}
-          className="w-full h-full resize-none text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] rounded-xl p-4 outline-none focus:border-[#4F8EF7] dark:focus:bg-[#0f172a] focus:bg-[#FCFAF4] transition-all placeholder-slate-400 dark:placeholder-slate-500"
+          className="w-full h-full resize-none text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] rounded-xl p-4 outline-none focus:border-[#4F8EF7] dark:focus:bg-[#0f172a] focus:bg-white transition-all placeholder-slate-400 dark:placeholder-slate-500"
         />
       </div>
       <div className="px-4 py-2 border-t border-slate-100 dark:border-[#334155] bg-slate-50/50 dark:bg-[#0f172a]/50 shrink-0">
@@ -264,7 +264,7 @@ function MateriPageContent() {
       )}
 
       {highlights.length > 0 && (
-        <div className="flex items-center gap-3 flex-wrap bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl px-4 py-2.5">
+        <div className="flex items-center gap-3 flex-wrap bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl px-4 py-2.5">
           <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{t("materi.highlightLabel")}</span>
           {yellowCount > 0 && (
             <button onClick={() => scrollToHighlight("yellow")} className="text-[10px] font-semibold text-amber-700 bg-amber-100 hover:bg-amber-200 px-2 py-0.5 rounded-full transition-colors cursor-pointer">
@@ -290,7 +290,7 @@ function MateriPageContent() {
       )}
 
       {!hasRichContent && !generating ? (
-        <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl overflow-hidden">
+        <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl overflow-hidden">
           <div className="px-5 sm:px-8 py-6 sm:py-8 space-y-6">
             <div className="flex items-start gap-4">
               <div className="w-11 h-11 rounded-xl bg-[#4F8EF7]/10 text-[#4F8EF7] flex items-center justify-center shrink-0">
@@ -335,7 +335,7 @@ function MateriPageContent() {
           </div>
         </div>
       ) : generating ? (
-        <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 sm:p-8 text-center space-y-5">
+        <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 sm:p-8 text-center space-y-5">
           <Loader2 className="w-10 h-10 text-[#4F8EF7] animate-spin mx-auto" />
           <div className="space-y-1.5">
             <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{t("materi.generating")}</h3>
@@ -344,7 +344,7 @@ function MateriPageContent() {
         </div>
       ) : (
         <>
-          <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-7 space-y-6">
+          <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-7 space-y-6">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-[#4F8EF7]/10 flex items-center justify-center">
@@ -385,7 +385,7 @@ function MateriPageContent() {
           </div>
 
           {rawVideos.length > 0 && videos.length === 0 && (
-            <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-7 flex items-center gap-4">
+            <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-7 flex items-center gap-4">
               <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-[#0f172a] flex items-center justify-center shrink-0">
                 <Video className="w-5 h-5 text-slate-400 dark:text-slate-500" />
               </div>
@@ -396,7 +396,7 @@ function MateriPageContent() {
           )}
 
           {videos.length > 0 && (
-            <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-7 space-y-5">
+            <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-7 space-y-5">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center">
                   <Video className="w-5 h-5 text-rose-500" />
@@ -440,7 +440,7 @@ function MateriPageContent() {
             </div>
           )}
 
-          <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-7">
+          <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 sm:p-7">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <div className="w-11 h-11 rounded-2xl bg-[#4F8EF7] text-white flex items-center justify-center shadow-md shrink-0">
                 <MessageCircle className="w-5 h-5" />
@@ -480,8 +480,8 @@ function MateriPageContent() {
 
   if (fullscreen) {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col bg-[#F7F5EF] dark:bg-[#0f172a]">
-        <div className="flex items-center justify-between gap-2 px-3 sm:px-6 py-3 bg-[#FCFAF4] dark:bg-[#172033] border-b border-slate-200 dark:border-[#334155] shrink-0">
+      <div className="fixed inset-0 z-50 flex flex-col bg-[#F8FAFC] dark:bg-[#0f172a]">
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-6 py-3 bg-white dark:bg-[#172033] border-b border-slate-200 dark:border-[#334155] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button onClick={() => setFullscreen(false)} className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer">
               <Minimize2 className="w-4 h-4" /> <span className="hidden sm:inline">{t("materi.exitStudyMode")}</span>
@@ -517,7 +517,7 @@ function MateriPageContent() {
             </div>
           </div>
           {showNotes && (
-            <div className="fixed inset-x-0 bottom-0 top-14 z-10 sm:static sm:w-[380px] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-[#334155] bg-[#FCFAF4] dark:bg-[#172033]">
+            <div className="fixed inset-x-0 bottom-0 top-14 z-10 sm:static sm:w-[380px] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-[#334155] bg-white dark:bg-[#172033]">
               <NotesPanel lessonId={lessonId} onClose={() => setShowNotes(false)} />
             </div>
           )}

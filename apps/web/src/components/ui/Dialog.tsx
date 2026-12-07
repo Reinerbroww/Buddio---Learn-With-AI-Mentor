@@ -65,7 +65,7 @@ export function Dialog({ open, onClose, title, icon, children, busy = false, clo
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative w-full sm:max-w-md bg-[#FCFAF4] dark:bg-[#172033] rounded-t-2xl sm:rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6"
+        className="relative w-full sm:max-w-md bg-white dark:bg-[#172033] rounded-t-2xl sm:rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6"
       >
         <div className="flex items-start justify-between gap-4 mb-4">
           <h2 id={titleId} className="font-bold text-slate-900 dark:text-slate-100 text-base flex items-center gap-2">

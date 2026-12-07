@@ -84,7 +84,7 @@ export default function ProgressPage() {
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex items-center gap-3">
+            <div key={card.label} className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${card.color}14`, color: card.color }}>
                 <Icon className="w-5 h-5" />
               </div>
@@ -118,7 +118,7 @@ export default function ProgressPage() {
               <Link
                 key={item.topic_id}
                 href={`/dashboard/roadmap?topic=${item.topic_id}`}
-                className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] hover:border-[#4F8EF7]/40 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4F8EF7]/20"
+                className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] hover:border-[#4F8EF7]/40 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4F8EF7]/20"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-4">

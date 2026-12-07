@@ -126,7 +126,7 @@ export default function PilihTopikPage() {
                 className={`p-4 rounded-xl border-2 text-left flex items-center gap-3 transition-colors group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4F8EF7]/20 ${
                   isSelected
                     ? "border-[#4F8EF7] bg-[#4F8EF7]/5"
-                    : "border-slate-100 dark:border-[#334155] bg-[#FCFAF4] dark:bg-[#172033] hover:border-slate-300 dark:hover:border-slate-500"
+                    : "border-slate-100 dark:border-[#334155] bg-white dark:bg-[#172033] hover:border-slate-300 dark:hover:border-slate-500"
                 }`}
               >
                 <span

@@ -52,7 +52,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="bg-[#FCFAF4] border border-slate-100 rounded-3xl shadow-xl shadow-slate-200/60 p-6 sm:p-8 flex flex-col gap-6">
+    <div className="bg-white border border-slate-100 rounded-3xl shadow-xl shadow-slate-200/60 p-6 sm:p-8 flex flex-col gap-6">
       <div className="space-y-1.5">
         <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Create your account</h1>
         <p className="text-sm text-slate-500">It takes less than a minute. No credit card needed.</p>

@@ -40,7 +40,7 @@ function difficultyStyle(difficulty: string | null | undefined, t: (k: string) =
   return { label: difficulty, className: "bg-slate-50 dark:bg-[#0f172a] text-slate-600 dark:text-slate-400 border-slate-100 dark:border-[#334155]" };
 }
 
-const card = "bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl";
+const card = "bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl";
 
 function RoadmapPageContent() {
   const { t } = useLanguage();

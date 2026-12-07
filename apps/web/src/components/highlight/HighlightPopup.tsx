@@ -19,7 +19,7 @@ export default function HighlightPopup({ selectedText, onHighlight, onAsk, onClo
 
   return (
     <div className="fixed z-[60] animate-in fade-in zoom-in-95 duration-150" style={{ top: "var(--popup-y, 50%)", left: "var(--popup-x, 50%)", transform: "translate(-50%, 8px)" }}>
-      <div className="bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl shadow-2xl border border-slate-200 dark:border-[#334155] p-4 w-72 space-y-3">
+      <div className="bg-white dark:bg-[#172033] rounded-2xl shadow-2xl border border-slate-200 dark:border-[#334155] p-4 w-72 space-y-3">
         <div className="flex items-start justify-between gap-2">
           <p className="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed line-clamp-2 flex-1">&quot;{truncated}&quot;</p>
           <button onClick={onClose} className="p-0.5 rounded text-slate-300 dark:text-slate-500 hover:text-slate-500 dark:hover:text-slate-300 transition-colors shrink-0">

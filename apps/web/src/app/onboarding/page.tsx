@@ -54,7 +54,7 @@ export default function OnboardingPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7F5EF] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-[#4F8EF7] animate-spin" />
       </div>
     );
@@ -90,8 +90,8 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5EF] text-slate-900 flex flex-col relative overflow-hidden">
-      <header className="sticky top-0 z-50 border-b border-slate-100 bg-[#FCFAF4]/80 backdrop-blur-md">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col relative overflow-hidden">
+      <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/80 backdrop-blur-md">
         <div className="max-w-2xl mx-auto px-4 h-16 flex items-center">
           <BuddioLogo />
         </div>
@@ -131,7 +131,7 @@ export default function OnboardingPage() {
                 className={`w-full text-left p-4 rounded-2xl border-2 transition-colors flex items-center gap-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4F8EF7]/20 ${
                   isActive
                     ? "bg-[#4F8EF7]/5 border-[#4F8EF7]"
-                    : "bg-[#FCFAF4] border-slate-100 hover:border-slate-300"
+                    : "bg-white border-slate-100 hover:border-slate-300"
                 }`}
               >
                 <div
@@ -159,7 +159,7 @@ export default function OnboardingPage() {
           })}
         </div>
 
-        <div className="bg-[#FCFAF4] border border-slate-100 rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
+        <div className="bg-white border border-slate-100 rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
           <label htmlFor="learning-goal" className="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
             <GraduationCap className="w-4 h-4 text-[#4F8EF7]" /> Your learning goal
             <span className="font-normal text-slate-400">(optional)</span>
@@ -170,7 +170,7 @@ export default function OnboardingPage() {
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
             placeholder="e.g. Pass the SNBT, learn Python for data"
-            className="w-full px-4 py-3 text-base sm:text-sm bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#4F8EF7] focus:bg-[#FCFAF4] rounded-xl outline-none transition-all"
+            className="w-full px-4 py-3 text-base sm:text-sm bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#4F8EF7] focus:bg-white rounded-xl outline-none transition-all"
           />
         </div>
 

@@ -270,7 +270,7 @@ export default function AssessmentPage() {
             </div>
           ) : (
             <>
-              <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 sm:p-5 space-y-2.5">
+              <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 sm:p-5 space-y-2.5">
                 <label htmlFor="quiz-topic" className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-[#4F8EF7]" />
                   {t("assessment.pickTopic")}
@@ -280,7 +280,7 @@ export default function AssessmentPage() {
                     id="quiz-topic"
                     value={selectedTopicId ?? ""}
                     onChange={(e) => setSelectedTopicId(Number(e.target.value))}
-                    className="w-full px-4 py-3 pr-10 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-[#FCFAF4] dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-100 appearance-none"
+                    className="w-full px-4 py-3 pr-10 text-sm bg-slate-50 dark:bg-[#0f172a] border border-slate-100 dark:border-[#334155] focus:border-[#4F8EF7] focus:bg-white dark:focus:bg-[#0f172a] rounded-xl outline-none transition-all text-slate-900 dark:text-slate-100 appearance-none"
                   >
                     {topics.map((topic) => (
                       <option key={topic.id} value={topic.id}>
@@ -320,7 +320,7 @@ export default function AssessmentPage() {
                       <button
                         key={quiz.id}
                         onClick={() => startQuiz(quiz)}
-                        className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 text-left hover:border-[#4F8EF7]/30 hover:shadow-md transition-all duration-200 group cursor-pointer"
+                        className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-5 text-left hover:border-[#4F8EF7]/30 hover:shadow-md transition-all duration-200 group cursor-pointer"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
@@ -383,7 +383,7 @@ export default function AssessmentPage() {
                 key={q.id}
                 id={`quiz-q-${q.id}`}
                 aria-labelledby={`quiz-q-${q.id}-label`}
-                className={`scroll-mt-24 bg-[#FCFAF4] dark:bg-[#172033] border rounded-2xl p-4 sm:p-6 transition-colors ${
+                className={`scroll-mt-24 bg-white dark:bg-[#172033] border rounded-2xl p-4 sm:p-6 transition-colors ${
                   flaggedQuestion === q.id ? "border-amber-400 ring-4 ring-amber-400/20" : "border-slate-100 dark:border-[#334155]"
                 }`}
               >
@@ -404,7 +404,7 @@ export default function AssessmentPage() {
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#4F8EF7]/25 ${
                           selected
                             ? "border-[#4F8EF7] bg-[#4F8EF7]/8 shadow-sm"
-                            : "border-slate-100 dark:border-[#334155] bg-[#FCFAF4] dark:bg-[#0f172a] hover:border-slate-300 dark:hover:border-[#334155] hover:bg-slate-50 dark:hover:bg-[#334155]"
+                            : "border-slate-100 dark:border-[#334155] bg-white dark:bg-[#0f172a] hover:border-slate-300 dark:hover:border-[#334155] hover:bg-slate-50 dark:hover:bg-[#334155]"
                         }`}
                       >
                         <input
@@ -430,7 +430,7 @@ export default function AssessmentPage() {
             ))}
           </div>
 
-          <div className="sticky bottom-20 sm:bottom-4 z-10 bg-[#FCFAF4]/95 dark:bg-[#172033]/90 backdrop-blur-sm border border-slate-100 dark:border-[#334155] rounded-2xl p-3 sm:p-4 flex items-center gap-3 shadow-sm">
+          <div className="sticky bottom-20 sm:bottom-4 z-10 bg-white/95 dark:bg-[#172033]/90 backdrop-blur-sm border border-slate-100 dark:border-[#334155] rounded-2xl p-3 sm:p-4 flex items-center gap-3 shadow-sm">
             <div className="flex-1 text-xs text-slate-500 dark:text-slate-400">
               {allAnswered ? (
                 <span className="font-semibold text-emerald-600 inline-flex items-center gap-1.5">
@@ -464,7 +464,7 @@ export default function AssessmentPage() {
 
       {view === "result" && activeQuiz && result && (
         <div className="space-y-8 animate-in fade-in duration-300">
-          <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 sm:p-8">
+          <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 sm:p-8">
             <div className="flex flex-col items-center text-center space-y-5">
               <div className="w-20 h-20 rounded-full bg-[#4F8EF7] text-white flex items-center justify-center shadow-lg">
                 {percent >= 80 ? <Trophy className="w-9 h-9" /> : percent >= 50 ? <Smile className="w-9 h-9" /> : <Target className="w-9 h-9" />}
@@ -502,7 +502,7 @@ export default function AssessmentPage() {
               </button>
               <button
                 onClick={requestBackToList}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FCFAF4] dark:bg-[#0f172a] border border-slate-200 dark:border-[#334155] text-slate-700 dark:text-slate-200 font-semibold text-sm rounded-xl hover:bg-slate-50 dark:hover:bg-[#334155] hover:border-slate-300 transition-all duration-300 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-[#334155] text-slate-700 dark:text-slate-200 font-semibold text-sm rounded-xl hover:bg-slate-50 dark:hover:bg-[#334155] hover:border-slate-300 transition-all duration-300 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 {t("assessment.backToList")}
@@ -552,7 +552,7 @@ export default function AssessmentPage() {
                             )}
                           </div>
                           {d.explanation && (
-                            <div className="text-xs bg-[#FCFAF4]/80 dark:bg-[#0f172a]/80 border border-slate-100 dark:border-[#334155] rounded-xl px-3.5 py-2.5 text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <div className="text-xs bg-white/80 dark:bg-[#0f172a]/80 border border-slate-100 dark:border-[#334155] rounded-xl px-3.5 py-2.5 text-slate-600 dark:text-slate-300 leading-relaxed">
                               <span className="font-bold text-slate-500 dark:text-slate-400">{t("assessment.explanation")}</span>
                               {d.explanation}
                             </div>
@@ -571,7 +571,7 @@ export default function AssessmentPage() {
       {generating && (
         <>
           <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 animate-in fade-in duration-300" />
-          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-8 w-[90%] max-w-sm z-50 animate-in fade-in zoom-in-95 duration-200 text-center space-y-4">
+          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-[#172033] rounded-2xl shadow-xl border border-slate-100 dark:border-[#334155] p-8 w-[90%] max-w-sm z-50 animate-in fade-in zoom-in-95 duration-200 text-center space-y-4">
             <div className="mx-auto w-14 h-14 rounded-full bg-[#4F8EF7]/10 flex items-center justify-center">
               <Loader2 className="w-7 h-7 text-[#4F8EF7] animate-spin" />
             </div>

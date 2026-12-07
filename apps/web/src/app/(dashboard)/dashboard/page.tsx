@@ -132,7 +132,7 @@ export default function DashboardPage() {
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex items-center gap-3">
+            <div key={card.label} className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-4 flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${card.color}14`, color: card.color }}>
                 <Icon className="w-5 h-5" />
               </div>
@@ -151,7 +151,7 @@ export default function DashboardPage() {
           {/* Continue Learning */}
           <div className="space-y-4">
             <h3 className="text-xs font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{t("home.continueLearning")}</h3>
-            <div className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 shadow-xs transition-colors duration-150 relative overflow-hidden group">
+            <div className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-2xl p-6 shadow-xs transition-colors duration-150 relative overflow-hidden group">
               <div className="space-y-5 relative z-10">
                 <div className="h-2.5 w-full bg-slate-100 dark:bg-[#334155] rounded-full overflow-hidden">
                   <div className="h-full bg-[#4F8EF7] rounded-full transition-all duration-500" style={{ width: `${active?.progress_percentage ?? 0}%` }} />
@@ -187,7 +187,7 @@ export default function DashboardPage() {
                   <Link
                     key={topic.id}
                     href={`/dashboard/roadmap?topic=${topic.id}`}
-                    className="bg-[#FCFAF4] dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl p-5 hover:border-[#4F8EF7]/30 transition-all duration-200 flex flex-col justify-between gap-4"
+                    className="bg-white dark:bg-[#172033] border border-slate-100 dark:border-[#334155] rounded-xl p-5 hover:border-[#4F8EF7]/30 transition-all duration-200 flex flex-col justify-between gap-4"
                   >
                     <div>
                       <h5 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{topic.title}</h5>

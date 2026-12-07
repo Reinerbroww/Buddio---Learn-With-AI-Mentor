@@ -2,11 +2,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f7f5ef;
+  --background: #f8fafc;
   --foreground: #172033;
   --foreground-secondary: #475569;
 
-  --surface: #fcfaf4;
+  --surface: #ffffff;
   --surface-soft: #f1f5f9;
   --border: #e2e8f0;
   --border-soft: #eef2f7;

@@ -98,7 +98,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen bg-[#F7F5EF] dark:bg-[#0f172a] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0f172a] flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-[#4F8EF7] border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -235,9 +235,9 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F5EF] dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 flex font-sans antialiased transition-colors">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 flex font-sans antialiased transition-colors">
       {/* Sidebar — tablet (icon rail) and desktop (full) */}
-      <aside className="fixed top-0 bottom-0 left-0 z-30 bg-[#FCFAF4] dark:bg-[#172033] border-r border-slate-100 dark:border-[#334155] flex-col justify-between hidden sm:flex sm:w-20 lg:w-64">
+      <aside className="fixed top-0 bottom-0 left-0 z-30 bg-white dark:bg-[#172033] border-r border-slate-100 dark:border-[#334155] flex-col justify-between hidden sm:flex sm:w-20 lg:w-64">
         <div className="h-16 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-100 dark:border-[#334155] shrink-0">
           <div className="lg:hidden">
             <Logo collapsed />
@@ -262,7 +262,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
             role="dialog"
             aria-modal="true"
             aria-label={t("dashboard.menu")}
-            className="fixed top-0 bottom-0 left-0 w-72 max-w-[85vw] bg-[#FCFAF4] dark:bg-[#172033] z-50 shadow-xl flex flex-col justify-between"
+            className="fixed top-0 bottom-0 left-0 w-72 max-w-[85vw] bg-white dark:bg-[#172033] z-50 shadow-xl flex flex-col justify-between"
           >
             <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100 dark:border-[#334155] shrink-0">
               <Logo />
@@ -280,7 +280,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       {isProfileMenuOpen && <div className="fixed inset-0 z-10" onClick={() => setIsProfileMenuOpen(false)} aria-hidden="true" />}
 
       <div className="flex-1 flex flex-col min-w-0 sm:pl-20 lg:pl-64 min-h-screen">
-        <header className="sticky top-0 z-20 h-16 bg-[#FCFAF4]/85 dark:bg-[#0f172a]/85 backdrop-blur-md border-b border-slate-100 dark:border-[#334155] flex items-center justify-between gap-3 px-3 sm:px-6">
+        <header className="sticky top-0 z-20 h-16 bg-white/85 dark:bg-[#0f172a]/85 backdrop-blur-md border-b border-slate-100 dark:border-[#334155] flex items-center justify-between gap-3 px-3 sm:px-6">
           <div className="flex items-center gap-2 min-w-0">
             <button onClick={() => setIsMobileOpen(true)} className={`${iconBtn} inline-flex sm:hidden shrink-0`} aria-label={t("dashboard.openMenu")}>
               <Menu className="w-5 h-5" />
@@ -323,7 +323,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
               </button>
 
               {isProfileMenuOpen && (
-                <div role="menu" className="absolute right-0 top-full mt-2 w-64 bg-[#FCFAF4] dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-2">
+                <div role="menu" className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-[#172033] rounded-2xl border border-slate-100 dark:border-[#334155] shadow-lg py-2">
                   <div className="px-4 py-3 border-b border-slate-100 dark:border-[#334155] flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-[#4F8EF7] text-white flex items-center justify-center font-bold text-sm select-none shrink-0">
                       {initials}
@@ -383,7 +383,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       {/* Bottom tab bar — phones only */}
       <nav
         aria-label={t("dashboard.mainNav")}
-        className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FCFAF4]/95 dark:bg-[#172033]/95 backdrop-blur-md border-t border-slate-100 dark:border-[#334155] pb-[env(safe-area-inset-bottom)]"
+        className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#172033]/95 backdrop-blur-md border-t border-slate-100 dark:border-[#334155] pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="grid grid-cols-5">
           {mobileTabs.map((item) => {
